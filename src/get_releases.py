@@ -215,6 +215,6 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
 
 
 if __name__ == "__main__":
-    ro="https://api.github.com/VonChange/utao/releases/"
-    st=_release_api_url(ro)
+    ro="https://github.com/LiveContainer/LiveContainer"
+    st=get_releases(ro)
     print(st)
