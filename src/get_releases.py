@@ -1,4 +1,5 @@
 import argparse
+import json
 import os
 import re
 import sys
@@ -32,10 +33,12 @@ def _release_api_url(repo: Optional[str] = None) -> str:
 
 def get_releases(repo: Optional[str] = None) -> list[dict]:
     """获取仓库的全部 GitHub releases。"""
-    headers = {"Accept": "application/vnd.github+json"}
+    headers = {
+    "User‑Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+}
     if GITHUB_TOKEN:
         headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
-
+    print(f"Fetching releases from: {_release_api_url(repo)}")
     try:
         response = requests.get(
             _release_api_url(repo),
@@ -50,11 +53,29 @@ def get_releases(repo: Optional[str] = None) -> list[dict]:
             )
         payload = response.json()
     except requests.RequestException as exc:
+        print(f"Error fetching releases from {_release_api_url(repo)}: {exc}")
         raise ReleaseError("无法获取 GitHub 版本信息") from exc
 
     if not isinstance(payload, list):
         raise ReleaseError("GitHub 返回了无效的版本数据")
     return payload
+
+
+def save_releases_to_json(
+    destination: Union[str, Path] = "releases.json",
+    repo: Optional[str] = None,
+) -> Path:
+    """获取 releases 并将其保存为本地 JSON 文件。"""
+    path = Path(destination)
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            json.dumps(get_releases(repo=repo), ensure_ascii=False, indent=4) + "\n",
+            encoding="utf-8",
+        )
+    except OSError as exc:
+        raise ReleaseError(f"无法写入文件: {path}") from exc
+    return path
 
 
 def getReleases(repo: Optional[str] = None) -> list[dict]:
@@ -203,8 +224,6 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
             )
             print(path)
         elif args.json:
-            import json
-
             print(json.dumps(release, ensure_ascii=False))
         else:
             print(release["tag_name"])
@@ -216,5 +235,4 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
 
 if __name__ == "__main__":
     ro="https://github.com/LiveContainer/LiveContainer"
-    st=get_releases(ro)
-    print(st)
+    save_releases_to_json(destination="releases.json", repo=ro)
