@@ -1,4 +1,3 @@
-import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -72,9 +71,11 @@ def extract_release_info(release: dict) -> dict:
         asset_names = jsonpath.findall("$.name", asset)
         download_urls = jsonpath.findall("$.browser_download_url", asset)
         api_urls = jsonpath.findall("$.url", asset)
+        sizes = jsonpath.findall("$.size", asset)
         assets.append({
             "name": asset_names[0] if asset_names else None,
             "url": download_urls[0] if download_urls else (api_urls[0] if api_urls else None),
+            "size": sizes[0] if sizes else asset.get("size"),
         })
 
     return {
@@ -95,16 +96,7 @@ def get_latest_release_info(
     return extract_release_info(latest) if latest else None
 
 
-def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="读取本地 releases.json 获取最新 release")
-    parser.add_argument("-f", "--file", default=str(DEFAULT_RELEASES_FILE), help="本地 releases JSON 路径")
-    parser.add_argument("--draft", action="store_true", help="包含 draft")
-    parser.add_argument("--prerelease", action="store_true", help="包含 prerelease")
-    return parser
-
-
 def main() -> int:
-    args = build_parser().parse_args()
     try:
         latest = get_latest_release(
             DEFAULT_RELEASES_FILE,
