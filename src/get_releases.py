@@ -34,7 +34,7 @@ def _release_api_url(repo: Optional[str] = None) -> str:
 def get_releases(repo: Optional[str] = None) -> list[dict]:
     """获取仓库的全部 GitHub releases。"""
     headers = {
-    "User‑Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 }
     if GITHUB_TOKEN:
         headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
@@ -62,15 +62,15 @@ def get_releases(repo: Optional[str] = None) -> list[dict]:
 
 
 def save_releases_to_json(
+    releases: list[dict],
     destination: Union[str, Path] = "releases.json",
-    repo: Optional[str] = None,
 ) -> Path:
-    """获取 releases 并将其保存为本地 JSON 文件。"""
+    """将 releases 保存为本地 JSON 文件。"""
     path = Path(destination)
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(
-            json.dumps(get_releases(repo=repo), ensure_ascii=False, indent=4) + "\n",
+            json.dumps(releases, ensure_ascii=False, indent=4) + "\n",
             encoding="utf-8",
         )
     except OSError as exc:
@@ -199,40 +199,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--json", action="store_true", help="以 JSON 格式输出版本信息")
     return parser
 
-
-def main(argv: Optional[Iterable[str]] = None) -> int:
-    parser = build_parser()
-    args = parser.parse_args(list(argv) if argv is not None else None)
-
-    repo = args.repo or GITHUB_REPOSITORY
-
-    try:
-        release = get_last_release(
-            draft=args.draft,
-            prerelease=args.prerelease,
-            repo=repo,
-        )
-        if release is None:
-            raise ReleaseError("没有可用的发布版本")
-
-        if args.asset:
-            path = download_last_release_file(
-                args.asset,
-                prerelease=args.prerelease,
-                destination=args.output,
-                repo=repo,
-            )
-            print(path)
-        elif args.json:
-            print(json.dumps(release, ensure_ascii=False))
-        else:
-            print(release["tag_name"])
-        return 0
-    except (ReleaseError, KeyError) as exc:
-        print(f"错误: {exc}", file=sys.stderr)
-        return 1
-
-
 if __name__ == "__main__":
-    ro="https://github.com/LiveContainer/LiveContainer"
-    save_releases_to_json(destination="releases.json", repo=ro)
+    repo="https://github.com/LiveContainer/LiveContainer"
+    # rela = get_releases(repo)
+    # save_releases_to_json(rela, destination="releases.json")
+    ss=get_last_release(draft=False, prerelease=True, repo=repo)
+    save_releases_to_json(ss, destination="last_release.json")
+    print(ss)
+
