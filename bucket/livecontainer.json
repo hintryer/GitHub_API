@@ -9,9 +9,6 @@
         "github": "LiveContainer/LiveContainer",
         "regex": "LiveContainer\\+SideStore\\.ipa"
     },
-    "autoupdate": {
-        "url": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa"
-    },
     "notes": [
         "This is an iOS/iPadOS IPA package bundled with SideStore.",
         "It cannot run on Windows; use SideStore, AltStore, or another iOS sideloading tool."

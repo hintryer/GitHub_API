@@ -179,10 +179,13 @@ def main() -> int:
             if not repository:
                 raise ValueError("无法从 checkver.github 或 homepage 识别 GitHub 仓库")
 
+            include_draft = manifest.get("include_draft") is True
+            include_prerelease = manifest.get("include_prerelease") is True
+
             release = get_latest_release_info(
                 repo=repository,
-                include_draft=False,
-                include_prerelease=True,
+                include_draft=include_draft,
+                include_prerelease=include_prerelease,
             )
             if release is None:
                 raise ValueError("未获取到符合条件的 release")
