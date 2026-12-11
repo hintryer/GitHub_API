@@ -7,7 +7,7 @@
     "hash": "sha256:79f2bea84ec9a89dc08cfbb67bc9a1c973a14eb6f58a4e8b90cb70f1f317ff79",
     "checkver": {
         "github": "bggRGjQaUbCoE/PiliPlus",
-        "regex": "PiliPlus_ios_(?<main>[\\d.]+)\\+(?<build>\\d+)\\.ipa"
+        "regex": "PiliPlus.*\\.ipa"
     },
     "autoupdate": {
         "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/$matchMain/PiliPlus_ios_$matchMain+$matchBuild.ipa"
