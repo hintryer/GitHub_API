@@ -1,0 +1,15 @@
+{
+  "version": "0.9.9",
+  "description": "虚拟定位工具",
+  "homepage": "https://github.com/seanhowarthdev/Roam-Control",
+  "license": "GPL-3.0",
+  "url": "https://github.com/seanhowarthdev/Roam-Control/releases/download/v0.9.9/RoamControl-0.9.9-Build105.ipa",
+  "hash": "sha256:211f1057c70292da468226b39808d8777549c02923c14afc504d1ed2daba86e",
+  "checkver": {
+    "github": "seanhowarthdev/Roam-Control",
+    "regex": "RoamControl-([0-9.]+)-Build([0-9]+)\\.ipa"
+  },
+  "autoupdate": {
+    "url": "https://github.com/seanhowarthdev/Roam-Control/releases/download/v$version/RoamControl-$version-Build105.ipa"
+  }
+}

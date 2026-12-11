@@ -1,0 +1,13 @@
+{
+  "version": "2.3.5",
+  "description": " iOS 应用下载与 App Store 历史版本管理工具",
+  "homepage": "https://github.com/mengangs/ipadn",
+  "license": "GPL-2.0",
+  "url": "https://github.com/mengangs/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
+  "hash": "sha256:a9c0c64e1df8e2e707d2b5b4e66cff0c3714eac07b7e87bfa0ef99a3d8359310",
+  "checkver": "github",
+  "autoupdate": {
+    "url": "https://github.com/mengangs/ipadn/releases/download/v$version/iPadn-$version-unsigned.ipa"
+  },
+  "notes": ["Scoop only archives the iOS IPA; use iLoader or another sideloading tool to install it on iOS."]
+}

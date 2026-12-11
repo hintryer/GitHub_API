@@ -1,0 +1,17 @@
+{
+    "version": "2.5.2",
+    "description": "用于静音系统内置的通话录音提示音",
+    "homepage": "https://github.com/LinkPass888/AirBeep",
+    "license": "GPL-3.0-only",
+    "notes": [
+        "This is an iOS app packaged as an unsigned .ipa - Scoop only downloads it, it cannot install it.",
+        "Sideload the file from 'scoop prefix airbeep' with iLoader, Sideloadly or AltStore on a Windows PC.",
+        "Requires an iOS version supported by AirBeep; check the upstream repository before sideloading."
+    ],
+    "url": "https://github.com/LinkPass888/AirBeep/releases/download/v2.5.2/airbeep-v2.5.2-unsigned.ipa",
+    "hash": "c7eff1f8613535d4ac04caa40241add4c0acd59190a134d024788531ee97afe9",
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/LinkPass888/AirBeep/releases/download/v$version/airbeep-v$version-unsigned.ipa"
+    }
+}

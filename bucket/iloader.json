@@ -1,0 +1,24 @@
+{
+    "version": "2.4.3",
+    "description": "开源电脑端侧载助手工具",
+    "homepage": "https://iloader.app",
+    "license": "MIT",
+    "url": "https://github.com/nab138/iloader/releases/download/v2.4.3/iloader-windows-x64.exe",
+    "hash": "sha256:e43e3eb688df47307f3b769cac460cb743d8709368f4f8bb27d93afe7dc731aa",
+    "bin": [
+        [
+            "iloader-windows-x64.exe",
+            "iloader"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "iloader-windows-x64.exe",
+            "iloader"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/nab138/iloader/releases/download/v$version/iloader-windows-x64.exe"
+    }
+}

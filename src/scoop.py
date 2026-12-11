@@ -143,6 +143,7 @@ def update_manifest(manifest: dict, release: dict, manifest_path: Path, verify: 
     manifest["updated_at"] = release.get("updated_at")
     manifest["size"] = asset.get("size")
     manifest["asset_updated_at"] = asset.get("updated_at")
+    manifest["name"] = asset.get("name")
 
     autoupdate = manifest.get("autoupdate")
     if isinstance(autoupdate, dict):
@@ -179,8 +180,8 @@ def main() -> int:
             if not repository:
                 raise ValueError("无法从 checkver.github 或 homepage 识别 GitHub 仓库")
 
-            include_draft = manifest.get("include_draft") is True
-            include_prerelease = manifest.get("include_prerelease") is True
+            include_draft = manifest.get("draft") is True
+            include_prerelease = manifest.get("prerelease") is True
 
             release = get_latest_release_info(
                 repo=repository,

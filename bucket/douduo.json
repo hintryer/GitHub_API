@@ -1,0 +1,13 @@
+{
+    "version": "2.1.1",
+    "description": "适配 iPhone 和 iPad 的第三方抖音客户端",
+    "homepage": "https://github.com/81199000/DouDuo",
+    "license": "GPL-3.0",
+    "url": "https://github.com/81199000/DouDuo/releases/download/v2.1.1/DouDuo-2.1.1-unsigned.ipa",
+    "hash": "c8c632d37dd9c2f0c323eac8a665ca0495dd40c6ab49aa9ca6e1ce5f93b3d3d1",
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/81199000/DouDuo/releases/download/v$version/DouDuo-$version-unsigned.ipa"
+    },
+    "notes": "Scoop only archives the iOS IPA; use iLoader or Sideloadly to install it on iOS."
+}

@@ -1,0 +1,13 @@
+{
+  "version": "1.4.15",
+  "description": "SwiftUI 第三方百度贴吧客户端",
+  "homepage": "https://github.com/infinityf4p/TiebaPure-iOS",
+  "license": "GPL-3.0",
+  "url": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.4.15/TiebaPure-v1.4.15-unsigned.ipa",
+  "hash": "sha256:28fbe31e673b1f2769043456324521afd87d04ade8d92d33832e967c19c31123",
+  "checkver": "github",
+  "autoupdate": {
+    "url": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v$version/TiebaPure-v$version-unsigned.ipa"
+  },
+  "notes": ["Scoop only archives the iOS IPA; use iLoader or Sideloadly to install it on iOS."]
+}

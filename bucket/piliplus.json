@@ -1,0 +1,20 @@
+{
+    "version": "2.2.1",
+    "description": "基于 SwiftUI 的第三方百度贴吧客户端",
+    "homepage": "https://github.com/bggRGjQaUbCoE/PiliPlus",
+    "license": "GPL-3.0",
+    "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.1/PiliPlus_ios_2.2.1+5655.ipa",
+    "hash": "sha256:79f2bea84ec9a89dc08cfbb67bc9a1c973a14eb6f58a4e8b90cb70f1f317ff79",
+    "checkver": {
+        "github": "bggRGjQaUbCoE/PiliPlus",
+        "regex": "PiliPlus_ios_(?<main>[\\d.]+)\\+(?<build>\\d+)\\.ipa"
+    },
+    "autoupdate": {
+        "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/$matchMain/PiliPlus_ios_$matchMain+$matchBuild.ipa"
+    },
+    "notes": [
+        "This is an iOS IPA package. It cannot run on Windows.",
+        "Use iLoader, Sideloadly, SideStore, or AltStore to install the IPA on iOS.",
+        "The +5655 suffix is the build number from the upstream release."
+    ]
+}

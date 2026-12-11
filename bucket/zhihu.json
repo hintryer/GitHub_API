@@ -1,0 +1,13 @@
+{
+  "version": "0.10.1",
+  "description": "轻量第三方知乎客户端",
+  "homepage": "https://github.com/huamurui/zhihu-minus-minus",
+  "license": "GPL-3.0",
+  "url": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.1/zhihu-minus-minus-v0.10.1-unsigned.ipa",
+  "hash": "sha256:a5f8a78eeb5a4ebef918a96f39c6dfabd6236579a42fd3b5949a9673e9928669",
+  "checkver": "github",
+  "autoupdate": {
+    "url": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v$version/zhihu-minus-minus-v$version-unsigned.ipa"
+  },
+  "notes": ["Scoop only archives the iOS IPA; use iLoader or Sideloadly to install it on iOS."]
+}
