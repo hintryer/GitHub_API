@@ -1,0 +1,19 @@
+{
+    "version": "3.8.0",
+    "description": "开源电脑端侧载助手工具。",
+    "homepage": "https://github.com/LiveContainer/LiveContainer",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer%2BSideStore.ipa",
+    "hash": "sha256:97dc0fd2202fd4460efcab389943b8d5fdbb4988efff76b116b92b84a4662425",
+    "checkver": {
+        "github": "LiveContainer/LiveContainer",
+        "regex": "LiveContainer\\+SideStore\\.ipa"
+    },
+    "autoupdate": {
+        "url": "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer%2BSideStore.ipa"
+    },
+    "notes": [
+        "This is an iOS/iPadOS IPA package bundled with SideStore.",
+        "It cannot run on Windows; use SideStore, AltStore, or another iOS sideloading tool."
+    ]
+}

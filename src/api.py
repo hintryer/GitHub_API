@@ -41,6 +41,7 @@ def get_releases(repo: Optional[str] = None) -> list[dict]:
             _release_api_url(repo),
             headers=headers,
             timeout=15,
+            verify=_requests_verify(),
         )
         if hasattr(response, "raise_for_status"):
             response.raise_for_status()
@@ -183,6 +184,11 @@ def get_latest_release_info(
         include_prerelease=include_prerelease,
     )
     return extract_release_info(latest) if latest is not None else None
+
+
+def _requests_verify() -> bool:
+    value = os.getenv("GITHUB_VERIFY", "true").strip().lower()
+    return value not in {"0", "false", "no", "off"}
 
 
 if __name__ == "__main__":
