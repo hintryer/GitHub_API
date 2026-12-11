@@ -1,10 +1,10 @@
 {
-    "version": "2.4.3",
+    "version": "2.4.4",
     "description": "开源电脑端侧载助手工具",
     "homepage": "https://iloader.app",
     "license": "MIT",
-    "url": "https://github.com/nab138/iloader/releases/download/v2.4.3/iloader-windows-x64.exe",
-    "hash": "sha256:e43e3eb688df47307f3b769cac460cb743d8709368f4f8bb27d93afe7dc731aa",
+    "url": "https://github.com/nab138/iloader/releases/download/v2.4.4/iloader-darwin-universal.app.tar.gz",
+    "hash": "sha256:76e2b74b1d390d4d849a3e9104acc4dfe6feda57947b9c614ce42d3ed869c64f",
     "bin": [
         [
             "iloader-windows-x64.exe",
@@ -19,6 +19,11 @@
     ],
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/nab138/iloader/releases/download/v$version/iloader-windows-x64.exe"
-    }
+        "url": "https://github.com/nab138/iloader/releases/download/v2.4.4/iloader-darwin-universal.app.tar.gz"
+    },
+    "body": "## What's Changed\r\n* Update dependencies\r\n* Reduce repeated macOS keychain prompts by @Maximun1 in https://github.com/nab138/iloader/pull/1407\r\n* fix(i18n): refine Chinese translations by @yozurukt in https://github.com/nab138/iloader/pull/1430\r\n* Add the Catalan language by @tortilladepatatas123 in https://github.com/nab138/iloader/pull/1363\r\n\r\n## New Contributors\r\n* @Maximun1 made their first contribution in https://github.com/nab138/iloader/pull/1407\r\n* @yozurukt made their first contribution in https://github.com/nab138/iloader/pull/1430\r\n* @tortilladepatatas123 made their first contribution in https://github.com/nab138/iloader/pull/1363\r\n\r\n**Full Changelog**: https://github.com/nab138/iloader/compare/v2.4.3...v2.4.4",
+    "updated_at": "2026-12-05T05:05:51Z",
+    "size": 19831698,
+    "asset_updated_at": "2026-12-05T05:05:48Z",
+    "name": "iloader-darwin-universal.app.tar.gz"
 }

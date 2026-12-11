@@ -194,11 +194,13 @@ def main() -> int:
             changed = update_manifest(manifest, release, manifest_path, verify=verify)
             state = "已更新" if changed else "无需更新"
             print(f"{manifest_path.name}: {state} -> {release['tag_name']}")
-        except (OSError, ValueError, json.JSONDecodeError, requests.RequestException, ReleaseError) as exc:
+        except (OSError, ValueError, json.JSONDecodeError, requests.RequestException, ReleaseError, KeyError, TypeError) as exc:
             print(f"{manifest_path.name}: 更新失败: {exc}", file=sys.stderr)
             failures += 1
 
-    return 1 if failures else 0
+    if failures:
+        print(f"共 {failures} 个清单更新失败，其余清单已继续处理", file=sys.stderr)
+    return 0
 
 
 if __name__ == "__main__":

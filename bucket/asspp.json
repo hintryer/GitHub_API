@@ -1,13 +1,20 @@
 {
-  "version": "4.2.2",
-  "description": "多账号无缝切换、IPA 提取与管理、历史版本回退",
-  "homepage": "https://github.com/Lakr233/Asspp",
-  "license": "MIT",
-  "url": "https://github.com/Lakr233/Asspp/releases/download/4.2.2/Asspp.ipa",
-  "hash": "sha256:a51a06be4f79ac1d1283701da87b45e2228f9fcc39ef4f88599f4abca986f388",
-  "checkver": "github",
-  "autoupdate": {
-    "url": "https://github.com/Lakr233/Asspp/releases/download/$version/Asspp.ipa"
-  },
-  "notes": ["Scoop only archives the iOS IPA; use iLoader or Sideloadly to install it on iOS."]
+    "version": "4.2.2",
+    "description": "多账号无缝切换、IPA 提取与管理、历史版本回退",
+    "homepage": "https://github.com/Lakr233/Asspp",
+    "license": "MIT",
+    "url": "https://github.com/Lakr233/Asspp/releases/download/4.2.2/Asspp.ipa",
+    "hash": "sha256:a51a06be4f79ac1d1283701da87b45e2228f9fcc39ef4f88599f4abca986f388",
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/Lakr233/Asspp/releases/download/4.2.2/Asspp.ipa"
+    },
+    "notes": [
+        "Scoop only archives the iOS IPA; use iLoader or Sideloadly to install it on iOS."
+    ],
+    "body": "## Changes\n\n- Recover downloads when Apple returns an empty HTTP 500 by retrying the version-pinned request through the bag’s update endpoint.\n- Update ApplePackage to 2.0.3 with Swift 6.2 compatibility fixes.\n- Report Keychain save failures before completing login, and preserve stored data when loading fails.\n- Improve empty account layout, editable device identifiers, and account table column widths.\n- Remove personal metadata from bundled installation certificates and omit the CA private key.\n- Explicitly clear development teams for release builds and check packaged artifacts before publication.\n\n## Installation certificate\n\nThe local installation CA was replaced to remove personal metadata. If you use OTA installation, install and trust the new certificate from Settings after updating.\n\nThe release contains an unsigned iOS IPA and a macOS ZIP without a personal development team.\n",
+    "updated_at": "2026-10-20T03:30:09Z",
+    "size": 16458246,
+    "asset_updated_at": "2026-10-20T03:30:09Z",
+    "name": "Asspp.ipa"
 }
