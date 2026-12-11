@@ -1,19 +1,23 @@
 {
-    "version": "3.8.0",
+    "version": "nightly",
     "description": "开源电脑端侧载助手工具。",
     "homepage": "https://github.com/LiveContainer/LiveContainer",
     "license": "AGPL-3.0",
-    "url": "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer%2BSideStore.ipa",
-    "hash": "sha256:97dc0fd2202fd4460efcab389943b8d5fdbb4988efff76b116b92b84a4662425",
+    "url": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa",
+    "hash": "sha256:93b87a10032519c51a37b404a5fab6f35633aea80aa439443453952fcf93982c",
     "checkver": {
         "github": "LiveContainer/LiveContainer",
         "regex": "LiveContainer\\+SideStore\\.ipa"
     },
     "autoupdate": {
-        "url": "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer%2BSideStore.ipa"
+        "url": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa"
     },
     "notes": [
         "This is an iOS/iPadOS IPA package bundled with SideStore.",
         "It cannot run on Windows; use SideStore, AltStore, or another iOS sideloading tool."
-    ]
+    ],
+    "body": "**Commit:** [5e25b29094b47cce3112de078d5cf63ac363bb8d](https://github.com/LiveContainer/LiveContainer/commit/5e25b29094b47cce3112de078d5cf63ac363bb8d)\n**Message:** show device model in sidestore info overlay, bump version\n\nThis is a nightly release [created automatically with GitHub Actions workflow](https://github.com/LiveContainer/LiveContainer/actions/runs/47486313520/attempts/1).",
+    "updated_at": "2026-12-05T05:58:10Z",
+    "size": 22028267,
+    "asset_updated_at": "2026-12-05T05:58:10Z"
 }

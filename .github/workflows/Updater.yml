@@ -27,7 +27,7 @@ jobs:
           fi
 
       - name: Update
-        run: python ./src/api.py
+        run: python ./src/scoop.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

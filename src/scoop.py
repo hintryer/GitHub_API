@@ -139,6 +139,10 @@ def update_manifest(manifest: dict, release: dict, manifest_path: Path, verify: 
     manifest["version"] = version
     manifest["url"] = asset_url
     manifest["hash"] = f"sha256:{sha256}"
+    manifest["body"] = release.get("body")
+    manifest["updated_at"] = release.get("updated_at")
+    manifest["size"] = asset.get("size")
+    manifest["asset_updated_at"] = asset.get("updated_at")
 
     autoupdate = manifest.get("autoupdate")
     if isinstance(autoupdate, dict):
@@ -148,7 +152,6 @@ def update_manifest(manifest: dict, release: dict, manifest_path: Path, verify: 
     if before != after:
         save_manifest(manifest_path, manifest)
     return before != after
-
 
 def iter_manifest_paths(bucket_dir: Path) -> list[Path]:
     """枚举 bucket 文件夹中的全部 JSON 清单。"""
@@ -179,7 +182,7 @@ def main() -> int:
             release = get_latest_release_info(
                 repo=repository,
                 include_draft=False,
-                include_prerelease=False,
+                include_prerelease=True,
             )
             if release is None:
                 raise ValueError("未获取到符合条件的 release")
