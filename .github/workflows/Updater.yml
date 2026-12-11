@@ -27,7 +27,7 @@ jobs:
           fi
 
       - name: Update
-        run: python ./src/get_releases.py
+        run: python ./src/api.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

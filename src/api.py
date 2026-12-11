@@ -1,9 +1,8 @@
-import argparse
 import json
 import os
 import re
 from pathlib import Path
-from typing import Iterable, Optional, Union
+from typing import  Optional, Union
 from datetime import datetime, timezone
 import requests
 import jsonpath
@@ -104,8 +103,6 @@ def getReleases(repo: Optional[str] = None) -> list[dict]:
     """兼容旧版本的驼峰式函数名."""
     return get_releases(repo=repo)
 
-
-
 def _published_time(release: dict) -> float:
     """获取发布时间时间戳；缺少发布时间时回退到创建时间。"""
     value = release.get("published_at") or release.get("created_at")
@@ -123,13 +120,13 @@ def _published_time(release: dict) -> float:
 
 
 def get_latest_release(
-    file_path: str | Path = "./releases.json",
+    repo: Optional[str] = None,
     include_draft: bool = False,
     include_prerelease: bool = False,
 ) -> Optional[dict]:
     """使用 python-jsonpath 读取本地 releases JSON，并获取最新符合条件的 release。"""
-
-    data = load_releases_json(file_path)
+    data = get_releases(repo=repo)
+    # data = load_releases_json(file_path)
     releases = jsonpath.findall("$[*]", data)
     filtered = []
     for release in releases:
@@ -161,10 +158,12 @@ def extract_release_info(release: dict) -> dict:
         download_urls = jsonpath.findall("$.browser_download_url", asset)
         api_urls = jsonpath.findall("$.url", asset)
         sizes = jsonpath.findall("$.size", asset)
+        updated_at = jsonpath.findall("$.updated_at", asset)
         assets.append({
             "name": asset_names[0] if asset_names else None,
             "url": download_urls[0] if download_urls else (api_urls[0] if api_urls else None),
             "size": sizes[0] if sizes else asset.get("size"),
+            "updated_at": updated_at[0] if updated_at else asset.get("updated_at"),
         })
 
     return {
@@ -176,13 +175,13 @@ def extract_release_info(release: dict) -> dict:
 
 
 def get_latest_release_info(
-    file_path: str | Path = "./releases.json",
+    repo: Optional[str] = None,
     include_draft: bool = False,
     include_prerelease: bool = False,
 ) -> Optional[dict]:
     """获取最新 release，并提取所需字段摘要。"""
     latest = get_latest_release(
-        file_path=file_path,
+        repo=repo,
         include_draft=include_draft,
         include_prerelease=include_prerelease,
     )
@@ -190,4 +189,5 @@ def get_latest_release_info(
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    repo="https://github.com/LiveContainer/LiveContainer"
+    print(json.dumps(get_latest_release_info(repo=repo), ensure_ascii=False, indent=2))
