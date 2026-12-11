@@ -16,8 +16,6 @@ from api import ReleaseError, get_latest_release_info
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BUCKET_DIR = PROJECT_ROOT / "bucket"
-REQUEST_TIMEOUT = 60
-
 
 def load_manifest(path: Path) -> dict:
     """读取并校验一个 Scoop JSON 清单。"""
@@ -166,7 +164,6 @@ def main() -> int:
         print(f"bucket 文件夹不存在: {bucket_dir}", file=sys.stderr)
         return 1
 
-    verify = os.getenv("GITHUB_VERIFY", "true").strip().lower() not in {"0", "false", "no", "off"}
     failures = 0
     for manifest_path in iter_manifest_paths(bucket_dir):
         if not manifest_path.is_file():
@@ -175,6 +172,7 @@ def main() -> int:
             continue
 
         try:
+            print(f"开始处理: {manifest_path}", file=sys.stderr)
             manifest = load_manifest(manifest_path)
             repository = github_repository(manifest)
             if not repository:
@@ -191,7 +189,7 @@ def main() -> int:
             if release is None:
                 raise ValueError("未获取到符合条件的 release")
 
-            changed = update_manifest(manifest, release, manifest_path, verify=verify)
+            changed = update_manifest(manifest, release, manifest_path)
             state = "已更新" if changed else "无需更新"
             print(f"{manifest_path.name}: {state} -> {release['tag_name']}")
         except (OSError, ValueError, json.JSONDecodeError, requests.RequestException, ReleaseError, KeyError, TypeError) as exc:
