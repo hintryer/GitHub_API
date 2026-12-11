@@ -4,19 +4,18 @@ import re
 from pathlib import Path
 from typing import  Optional, Union
 from datetime import datetime, timezone
+
 import requests
 import jsonpath
 
-
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
-GITHUB_REPOSITORY = os.getenv("GITHUB_REPOSITORY", "hintryer/IOSlist")
 
 class ReleaseError(RuntimeError):
     """GitHub release 操作失败时抛出的业务异常。"""
 
 
 def _release_api_url(repo: Optional[str] = None) -> str:
-    base = (repo or GITHUB_REPOSITORY).strip().rstrip("/")
+    base = (repo or "").strip().rstrip("/")
     if "/releases" in base:
         return base
     if "api.github.com/repos/" in base:
@@ -26,7 +25,6 @@ def _release_api_url(repo: Optional[str] = None) -> str:
         if match:
             return f"https://api.github.com/repos/{match.group(1)}/releases"
     return f"https://api.github.com/repos/{base}/releases"
-
 
 def get_releases(repo: Optional[str] = None) -> list[dict]:
     """获取仓库的全部 GitHub releases。"""
@@ -113,8 +111,6 @@ def _published_time(release: dict) -> float:
     except (AttributeError, TypeError, ValueError):
         return 0.0
 
-
-
 def get_latest_release(
     repo: Optional[str] = None,
     include_draft: bool = False,
@@ -138,7 +134,6 @@ def get_latest_release(
         return None
 
     return max(filtered, key=_published_time)
-
 
 def extract_release_info(release: dict) -> dict:
     """使用 python-jsonpath 从 latest release 中提取指定字段。"""

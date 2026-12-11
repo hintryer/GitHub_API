@@ -113,7 +113,7 @@ def normalize_version(tag_name: str) -> str:
 def download_sha256(url: str, verify: bool = True) -> str:
     """流式下载资源并返回 SHA256 十六进制摘要。"""
     digest = hashlib.sha256()
-    response = requests.get(url, stream=True, timeout=REQUEST_TIMEOUT, verify=verify)
+    response = requests.get(url, stream=True, timeout=60, verify=verify)
     response.raise_for_status()
     for chunk in response.iter_content(chunk_size=1024 * 1024):
         if chunk:
