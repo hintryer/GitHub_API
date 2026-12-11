@@ -11,9 +11,6 @@ import jsonpath
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
 GITHUB_REPOSITORY = os.getenv("GITHUB_REPOSITORY", "hintryer/IOSlist")
 
-REQUEST_TIMEOUT = 15
-
-
 class ReleaseError(RuntimeError):
     """GitHub release 操作失败时抛出的业务异常。"""
 
@@ -43,7 +40,7 @@ def get_releases(repo: Optional[str] = None) -> list[dict]:
         response = requests.get(
             _release_api_url(repo),
             headers=headers,
-            timeout=REQUEST_TIMEOUT,
+            timeout=15,
         )
         if hasattr(response, "raise_for_status"):
             response.raise_for_status()
@@ -190,4 +187,4 @@ def get_latest_release_info(
 
 if __name__ == "__main__":
     repo="https://github.com/LiveContainer/LiveContainer"
-    print(json.dumps(get_latest_release_info(repo=repo), ensure_ascii=False, indent=2))
+    print(json.dumps(get_latest_release_info(repo,False,True), ensure_ascii=False, indent=2))
