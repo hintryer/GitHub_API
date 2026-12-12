@@ -1,10 +1,10 @@
 {
-    "version": "2.4.4",
+    "version": "v2.4.4",
     "description": "开源电脑端侧载助手工具",
     "homepage": "https://iloader.app",
     "license": "MIT",
     "url": "https://github.com/nab138/iloader/releases/download/v2.4.4/iloader-darwin-universal.app.tar.gz",
-    "hash": "sha256:76e2b74b1d390d4d849a3e9104acc4dfe6feda57947b9c614ce42d3ed869c64f",
+    "hash": null,
     "bin": [
         [
             "iloader-windows-x64.exe",

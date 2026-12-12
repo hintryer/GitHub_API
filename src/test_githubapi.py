@@ -1,7 +1,7 @@
 import GitHubAPI
 
 # 测试获取 releases
-repo="LiveContainer/LiveContainer"  # 替换为你想测试的 GitHub 仓库
+repo="https://github.com/ScottSloan/Bili23-Downloader"  # 替换为你想测试的 GitHub 仓库
 releases = GitHubAPI.get_releases(repo=repo)
 print(f"get_releases: {type(releases)}, count: {len(releases)}")
 

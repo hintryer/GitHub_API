@@ -1,10 +1,10 @@
 {
-    "version": "2.3.5",
+    "version": "v2.3.5",
     "description": " iOS 应用下载与 App Store 历史版本管理工具",
     "homepage": "https://github.com/mengangs/ipadn",
     "license": "GPL-2.0",
     "url": "https://github.com/mengangs/ipadn/releases/download/v2.3.5/build-info.json",
-    "hash": "sha256:b172e53854e5c8bbee2e77c849dbbe0094fdfe7018426956018030fb3854554e",
+    "hash": null,
     "checkver": "github",
     "autoupdate": {
         "url": "https://github.com/mengangs/ipadn/releases/download/v2.3.5/build-info.json"

@@ -1,0 +1,36 @@
+{
+    "version": "1.4.15",
+    "description": "SwiftUI 第三方百度贴吧客户端",
+    "homepage": "https://github.com/infinityf4p/TiebaPure-iOS",
+    "license": "GPL-3.0",
+    "url": "https://github.com/infinityf4p/TiebaPure-iO.4.15/TiebaPure-v1.4.15-unsigned.ipa",
+    "hash": "sha256:28fbe31e673b1f2769043456324521afd87d04ade8d92d33832e967c19c31123",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/zufuliu/notepad4/releases/download/v$version/Notepad4_zh-Hans_x64_v$version.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/zufuliu/notepad4/releases/download/v$version/Notepad4_i18n_Win32_v$version.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/zufuliu/notepad4/releases/download/v$version/Notepad4_zh-Hans_ARM64_v$version.zip"
+            }
+        }
+    },
+    "notes": [
+        "Scoop only archives the iOS IPA; use iLoader or Sideloadly to install it on iOS."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/zufuliu/notepad4/releases/download/v1.4.15/Notepad4_zh-Hans_x64_v1.4.15.zip"
+        },
+        "32bit": {
+            "url": "https://github.com/zufuliu/notepad4/releases/download/v1.4.15/Notepad4_i18n_Win32_v1.4.15.zip"
+        },
+        "arm64": {
+            "url": "https://github.com/zufuliu/notepad4/releases/download/v1.4.15/Notepad4_zh-Hans_ARM64_v1.4.15.zip"
+        }
+    }
+}

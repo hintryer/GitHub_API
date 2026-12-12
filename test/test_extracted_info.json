@@ -1,21 +1,87 @@
 [
     {
-        "tag_name": "3.8.0",
-        "updated_at": "2026-11-08T03:01:20Z",
+        "tag_name": "v2.22.1",
+        "updated_at": "2026-12-05T03:37:51Z",
         "assets": [
             {
-                "name": "LiveContainer+SideStore.ipa",
-                "url": "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer%2BSideStore.ipa",
-                "size": 35403538,
-                "updated_at": "2026-07-17T07:44:08Z"
+                "name": "Bili23-Downloader_2.22.1_linux_aarch64.AppImage",
+                "url": "https://github.com/ScottSloan/Bili23-Downloader/releases/download/v2.22.1/Bili23-Downloader_2.22.1_linux_aarch64.AppImage",
+                "size": 58161672,
+                "updated_at": "2026-12-05T03:37:50Z"
             },
             {
-                "name": "LiveContainer.ipa",
-                "url": "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer.ipa",
-                "size": 4707271,
-                "updated_at": "2026-07-17T07:44:09Z"
+                "name": "Bili23-Downloader_2.22.1_linux_aarch64.rpm",
+                "url": "https://github.com/ScottSloan/Bili23-Downloader/releases/download/v2.22.1/Bili23-Downloader_2.22.1_linux_aarch64.rpm",
+                "size": 63096430,
+                "updated_at": "2026-12-05T03:37:51Z"
+            },
+            {
+                "name": "Bili23-Downloader_2.22.1_linux_amd64.deb",
+                "url": "https://github.com/ScottSloan/Bili23-Downloader/releases/download/v2.22.1/Bili23-Downloader_2.22.1_linux_amd64.deb",
+                "size": 50512134,
+                "updated_at": "2026-12-05T03:37:50Z"
+            },
+            {
+                "name": "Bili23-Downloader_2.22.1_linux_amd64_portable.tar.gz",
+                "url": "https://github.com/ScottSloan/Bili23-Downloader/releases/download/v2.22.1/Bili23-Downloader_2.22.1_linux_amd64_portable.tar.gz",
+                "size": 67894333,
+                "updated_at": "2026-12-05T03:37:50Z"
+            },
+            {
+                "name": "Bili23-Downloader_2.22.1_linux_arm64.deb",
+                "url": "https://github.com/ScottSloan/Bili23-Downloader/releases/download/v2.22.1/Bili23-Downloader_2.22.1_linux_arm64.deb",
+                "size": 47759878,
+                "updated_at": "2026-12-05T03:37:50Z"
+            },
+            {
+                "name": "Bili23-Downloader_2.22.1_linux_arm64_portable.tar.gz",
+                "url": "https://github.com/ScottSloan/Bili23-Downloader/releases/download/v2.22.1/Bili23-Downloader_2.22.1_linux_arm64_portable.tar.gz",
+                "size": 63302676,
+                "updated_at": "2026-12-05T03:37:50Z"
+            },
+            {
+                "name": "Bili23-Downloader_2.22.1_linux_x86_64.AppImage",
+                "url": "https://github.com/ScottSloan/Bili23-Downloader/releases/download/v2.22.1/Bili23-Downloader_2.22.1_linux_x86_64.AppImage",
+                "size": 62142968,
+                "updated_at": "2026-12-05T03:37:50Z"
+            },
+            {
+                "name": "Bili23-Downloader_2.22.1_linux_x86_64.rpm",
+                "url": "https://github.com/ScottSloan/Bili23-Downloader/releases/download/v2.22.1/Bili23-Downloader_2.22.1_linux_x86_64.rpm",
+                "size": 50866921,
+                "updated_at": "2026-12-05T03:37:50Z"
+            },
+            {
+                "name": "Bili23-Downloader_2.22.1_macos_aarch64.dmg",
+                "url": "https://github.com/ScottSloan/Bili23-Downloader/releases/download/v2.22.1/Bili23-Downloader_2.22.1_macos_aarch64.dmg",
+                "size": 62302968,
+                "updated_at": "2026-12-05T03:37:50Z"
+            },
+            {
+                "name": "Bili23-Downloader_2.22.1_macos_x86_64.dmg",
+                "url": "https://github.com/ScottSloan/Bili23-Downloader/releases/download/v2.22.1/Bili23-Downloader_2.22.1_macos_x86_64.dmg",
+                "size": 62828143,
+                "updated_at": "2026-12-05T03:37:50Z"
+            },
+            {
+                "name": "Bili23-Downloader_2.22.1_windows_x64.exe",
+                "url": "https://github.com/ScottSloan/Bili23-Downloader/releases/download/v2.22.1/Bili23-Downloader_2.22.1_windows_x64.exe",
+                "size": 32931104,
+                "updated_at": "2026-12-05T03:37:49Z"
+            },
+            {
+                "name": "Bili23-Downloader_2.22.1_windows_x64_for_win7.exe",
+                "url": "https://github.com/ScottSloan/Bili23-Downloader/releases/download/v2.22.1/Bili23-Downloader_2.22.1_windows_x64_for_win7.exe",
+                "size": 33241016,
+                "updated_at": "2026-12-05T03:37:49Z"
+            },
+            {
+                "name": "Bili23-Downloader_2.22.1_windows_x64_portable.zip",
+                "url": "https://github.com/ScottSloan/Bili23-Downloader/releases/download/v2.22.1/Bili23-Downloader_2.22.1_windows_x64_portable.zip",
+                "size": 40333413,
+                "updated_at": "2026-12-05T03:37:49Z"
             }
         ],
-        "body": "# ⚠️This build is OUTDATED. Please use [nightly version](https://github.com/LiveContainer/LiveContainer/releases/tag/nightly) instead.\r\n\r\n# LiveContainer 3.8.0\r\n\r\n> [!Warning]\r\n> The standalone version requires **SideStore 0.6.2+** or **AltStore 2.2.1+** for installation.\r\n> To install LiveContainer with built-in SideStore (`LiveContainer+SideStore.ipa`), please use [Impactor](https://github.com/khcrysalis/Impactor) or [iloader](https://github.com/nab138/iloader). See [our installation guide](https://livecontainer.github.io/docs/installation/lc_sidestore) for details.\r\n\r\n# New Features\r\n\r\n## Storage Management\r\n\r\n- Added a new storage management view with a breakdown of app bundles, containers, temporary files, app group data, tweaks, and other files. (Hidden apps' size is included in \"other\" section until unlocked)\r\n- Added per-app storage details, including app bundle size, container sizes, and last-used date.\r\n- Added actions to clean temporary files and caches, including guest app caches and LiveContainer's own caches.\r\n\r\n## Multiple LiveContainers\r\n- Added configurable launch priority for multiple LiveContainer instances, making shared-app shortcuts choose available instances in the order you prefer. (#1367)\r\n\r\n## Share to Apps in LiveContainer\r\nAdded a share extension to LiveContainer. When you share a URL or a file from iOS's share sheet, LiveContainer will ask which app you would like to open the URL/file in, so the old share to LiveContainer shortcut method is no longer needed. When an ipa file is shared in this way, LiveContainer will ask if you want to install it in LiveContainer or in the built-in SideStore (if installed) (#1357)\r\n\r\n## Multitasking\r\n\r\n- Added per-app multitask preferences. Each app can now follow the global setting, always launch in multitask mode, or avoid multitask mode. (#1208)\r\n- Improved multitask dock behavior: the dock can be made smaller, hidden more cleanly, and has improved padding. (#1228, #1250)\r\n- Added more multitask window animations and improved native-window scene handling.\r\n- URL schemes and `open-url` payloads can be passed to already-running multitask apps and native windows.\r\n\r\n## JIT\r\n- Added StosDebug support as a JIT enabler.\r\n\r\n## TweakLoader\r\nYou can now disable tweaks in the \"Tweaks\" page in LiveContainer's UI. by @SAOMDVN\r\n\r\n# Improvements\r\n- Added support for manually setting a container's IDFV. (#1194)\r\n- IDFV spoofing works even when Tweakloader is not loaded.\r\n- Reworked signing logic for tweaks and app installation, with multithreaded signing support.\r\n- Download alerts now block tab switching while a download is in progress.\r\n- Crash reports are shown in a sheet instead of a large alert for better performance on newer iOS versions.\r\n- Add a \"Clear Notification\" button (#1388)\r\n- Added some popular NSBonjourServices keys so apps can discover AirPlay devices and remote pairing pairable hosts in the local network. (#1417)\r\n\r\n# Bug Fixes\r\n\r\n- Fixed `livecontainer://open-url` dropping the deep link when launching an app from a cold start. (#1339)\r\n- Fixed the Add to Home Screen menu failing or behaving incorrectly by replacing the SwiftUI context menu implementation. (#1209)\r\n- Fixed a crash when opening Container Preferences if the app did not contain an `en.lproj` path. (#1239)\r\n- Fixed apps and AltStore sources not being searchable in some cases. (#1365, #1368)\r\n- Fixed converting a shared app back to private after aborting an install with the same bundle identifier, which could leave stale container state behind. (#1347)\r\n- Fixed shortcuts and JIT flows getting stuck on a busy LiveContainer instance instead of using another available instance. (#1386)\r\n- Fixed file picker not workings for some apps because Tweakloader is not loaded after enabling \"Hide LiveContainer from dyld API\". (#1430)\r\n- Fixed several app launch compatibility issues on iOS 26.5 beta, and some multitask/JIT app launches. (#1300, #1310, #1329)\r\n- Fixed multitask keyboard focus issues on iOS 17.4+, including cases where the keyboard would not appear, Passwords would immediately close, or video playback would freeze in multitask mode. (#1402, #844, #870)\r\n- Added support for iOS 27 developer beta. (#1394, #1417, #1416)\r\n- Fix background downloads in multitask apps (choosing \"Keep App Extensions (Register App ID for Each Extension)\" is required). (#1415)\r\n\r\n# Localization\r\n\r\n- Updated translations. Added Spanish translation by @Deci8BelioS\r\n\r\n# Credits\r\n\r\nThanks to everyone who contributed code, fixes, testing, and reports for this release, including @boa-z, @ruri1208, @Project516, @yazdipour, @stossy11, and @SAOMDVN.\r\n\r\nGreat thanks to everyone who helped translate LiveContainer."
+        "body": "## 2.22.1 (2026-12-05)\n### 修复\n- 修复开启代理（系统代理或手动代理）时，启动后弹出「检查更新失败」与「请求 ExClimbWuzhi 失败」错误提示的问题\n\n## 2.22.0 (2026-12-04)\n### 新增\n- 设置中可调整同时进行的 FFmpeg 合并任务数（推荐保持 1，并行合并可能导致系统卡顿）\n- JSON 格式的元数据中加入视频标签\n- 弹幕文件名的后缀可设为自定义或不加后缀，便于播放器自动加载与视频同名的弹幕文件\n- 登录信息与 MCP 访问令牌改为加密保存：Windows 上使用系统自带的加密，Linux 上存入系统密钥环，macOS 上存入钥匙串；配置文件被复制到其他电脑或其他用户账户下也无法读出登录信息。旧版本保存的登录信息会在启动时自动转换，转换后降级到旧版本需要重新登录\n- 未登录或登录已失效时下载音视频会先弹出提示（未登录时视频最高只有 480P），可选择登录后继续下载、仍然下载或取消；可勾选不再提示，也可在设置的「下载处理」中重新开启\n- 支持解析网页版的稍后再看链接（`bilibili.com/list/watchlater`），解析为整个稍后再看列表；链接中带有具体视频时会自动选中该视频\n\n### 优化\n- 导出的配置文件不再包含登录信息与 MCP 访问令牌，导入配置文件时也不会覆盖当前的登录状态，换电脑后需要重新登录一次\n- Linux 与 macOS 上的配置文件改为仅当前用户可读写\n- 命名规则编辑器会检查格式中的非法字符，未指定格式的时间变量也会当场提示\n- 已完成列表改为滚动到底时按需分批加载，已完成任务较多时打开列表更快、内存占用更少\n- 优化下载列表的排序性能，已完成任务较多时点击表头排序或有任务完成时不再卡顿\n- 降低下载完成后校验文件完整性时的内存占用\n- 简体与繁体中文的界面用语向 B 站官方网页靠齐，并修正繁体译文中混入的简体字等错误\n- 取消 CDN 设置中的「选择地理位置」，首次启动也不再检测所在地区：B 站分配的下载节点本身已按所在地区挑选。国内与海外两份自定义节点列表合并为一份，原有的自定义节点会保留\n- 「优先使用服务商 CDN」改为默认关闭，下载时优先使用 B 站分配的节点，自定义节点列表仅在其不可用时备用；升级后此项会被关闭一次，需要时可在设置中重新开启\n\n### 修复\n- 修复命名规则中插入视频发布时间、任务创建时间等变量时没有默认格式，导致文件名中出现冒号、下载任务创建失败的问题\n- 修复杜比视界视频以 MKV 为输出格式时合并失败的问题\n- 修复 MKV 文件嵌入的封面被封装成一条额外视频轨的问题，现以附件形式嵌入，资源管理器可正常显示封面\n- 修复批量解析属于合集的视频时，会把整个合集加入下载列表的问题\n- 修复开启字幕下载后，字幕接口被风控拦截会导致已下载完成的任务判为失败的问题，现改为跳过字幕与章节并给出提示\n- 修复 macOS 全屏时红绿灯按钮在悬浮标题栏两端来回跳动的问题\n- 修复下载合集中的视频时，元数据（NFO、JSON）中的简介都变成同一句或者错用其他视频简介的问题\n- 修复视频简介或标签中含有 <、& 等字符时，导出的 NFO 文件格式损坏的问题\n- 修复收藏夹列表的封面一直显示不出来的问题；未设置封面的收藏夹改为显示其中第一个视频的封面\n- 修复只下载弹幕、字幕、封面或元数据的任务，完成后点击「打开文件位置」提示找不到文件的问题\n- 修复开启代理时批量下载运行一段时间后，所有任务因连接耗尽卡住、必须重启程序才能恢复的问题\n- 修复部分 CDN 节点实际可以正常下载却被判为不可用，导致提示「无法获取有效的下载链接」、所有任务都无法下载的问题（海外地区尤为明显）\n- 修复 Windows 上在程序内复制文字后立即关闭程序，到其他程序粘贴时内容为空的问题\n- 修复开启剪贴板监控后，复制的普通文字（如英文单词、含有 md5、step1 等字样的句子）被误认作链接并自动解析的问题；复制一段夹带链接的文字时，现在会从中提取出链接再解析，不再整段送去解析导致失败\n\n> [!CAUTION]\n> 强烈建议仅通过官方 GitHub 链接（即本页面下方的链接）下载本软件。 从第三方网站、网盘论坛或他人私下分享渠道获取的安装包，极有可能被二次篡改或植入病毒/木马。对于因下载、运行非官方渠道安装包所导致的任何设备损坏、隐私泄露或财产损失，开发者概不负责。\n\n> [!TIP]\n> Windows 7 以及低于 Windows 10 1809 的用户，请下载 Win 7 兼容版（带有 for_win7 字样）\n> 其他问题请参考 [常见问题(FAQ)](https://bili23.scott-sloan.cn/doc/faq.html)\n"
     }
 ]

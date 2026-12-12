@@ -10,7 +10,7 @@ from typing import Optional
 from urllib.parse import unquote, urlparse
 
 import requests
-
+import jsonpath
 from GitHubAPI import ReleaseError, get_latest_release_info
 
 
@@ -52,10 +52,30 @@ def github_repository(manifest: dict) -> Optional[str]:
             return f"{match.group(1)}/{match.group(2)}"
     return None
 
+def generate_autoupdate(manifest: dict) -> dict:
+    """用 version 替换 autoupdate 字段中的 $version 占位符，返回新 manifest。"""
+    autoupdate = manifest.get("autoupdate")
+    version = manifest.get("version")
+    if not isinstance(autoupdate, dict) or not isinstance(version, str) or not version.strip():
+        return manifest.copy()
+
+    def replace_in_obj(obj):
+        if isinstance(obj, str):
+            return obj.replace("v$version", f"v{version}").replace("$version", version)
+        elif isinstance(obj, dict):
+            return {k: replace_in_obj(v) for k, v in obj.items()}
+        elif isinstance(obj, list):
+            return [replace_in_obj(i) for i in obj]
+        return obj
+
+    merged = manifest.copy()
+    merged.update(replace_in_obj(autoupdate))
+    return merged
 
 def asset_regex(manifest: dict) -> Optional[re.Pattern[str]]:
     """读取并编译 Scoop 清单中的 checkver.regex。"""
     checkver = manifest.get("checkver")
+    releases = jsonpath.findall("$[*]", data)
     if isinstance(checkver, dict):
         pattern = checkver.get("regex")
         if isinstance(pattern, str):
@@ -64,7 +84,6 @@ def asset_regex(manifest: dict) -> Optional[re.Pattern[str]]:
             except re.error as exc:
                 raise ValueError(f"无效的 checkver 正则表达式: {exc}") from exc
     return None
-
 
 def name_matches_asset(asset: dict, pattern: Optional[re.Pattern[str]]) -> bool:
     """判断 Release 资源名称或 URL 文件名是否符合清单规则。"""
@@ -77,6 +96,7 @@ def name_matches_asset(asset: dict, pattern: Optional[re.Pattern[str]]) -> bool:
     if pattern is not None:
         return any(pattern.search(candidate) for candidate in candidates)
     return bool(candidates[0])
+
 
 
 def select_asset(release: dict, manifest: dict) -> dict:
@@ -103,49 +123,24 @@ def select_asset(release: dict, manifest: dict) -> dict:
     return downloadable[0]
 
 
-def normalize_version(tag_name: str) -> str:
-    """移除 Release 标签常见的首个 v 前缀，得到 Scoop 版本号。"""
-    version = tag_name.strip()
-    version = re.sub(r"^[vV]", "", version)
-    return version
-
-
-def download_sha256(url: str, verify: bool = True) -> str:
-    """流式下载资源并返回 SHA256 十六进制摘要。"""
-    digest = hashlib.sha256()
-    response = requests.get(url, stream=True, timeout=60, verify=verify)
-    response.raise_for_status()
-    for chunk in response.iter_content(chunk_size=1024 * 1024):
-        if chunk:
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
 def update_manifest(manifest: dict, release: dict, manifest_path: Path, verify: bool = True) -> bool:
     """使用最新 Release 更新 Scoop 清单，并在内容变化时保存。"""
     asset = select_asset(release, manifest)
-    asset_url = asset["url"]
 
     tag_name = release.get("tag_name")
     if not isinstance(tag_name, str) or not tag_name.strip():
         raise ValueError("最新 release 缺少 tag_name")
 
-    version = normalize_version(tag_name)
-    sha256 = download_sha256(asset_url, verify=verify)
-
     before = json.dumps(manifest, ensure_ascii=False, sort_keys=True)
-    manifest["version"] = version
-    manifest["url"] = asset_url
-    manifest["hash"] = f"sha256:{sha256}"
+    manifest["version"] = tag_name
     manifest["body"] = release.get("body")
+
     manifest["updated_at"] = release.get("updated_at")
     manifest["size"] = asset.get("size")
-    manifest["asset_updated_at"] = asset.get("updated_at")
     manifest["name"] = asset.get("name")
-
-    autoupdate = manifest.get("autoupdate")
-    if isinstance(autoupdate, dict):
-        autoupdate["url"] = asset_url
+    manifest["url"]  = asset.get("url")
+    manifest["asset_updated_at"] = asset.get("updated_at")
+    manifest["hash"] = asset.get("digest")
 
     after = json.dumps(manifest, ensure_ascii=False, sort_keys=True)
     if before != after:
@@ -172,7 +167,7 @@ def main() -> int:
             continue
 
         try:
-            print(f"开始处理: {manifest_path}", file=sys.stderr)
+            print(f"开始处理: {manifest_path.name}", file=sys.stderr)
             manifest = load_manifest(manifest_path)
             repository = github_repository(manifest)
             if not repository:
