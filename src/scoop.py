@@ -1,13 +1,13 @@
 from __future__ import annotations
-
+import time
 import hashlib
 import json
 import os
 import re
 import sys
 from pathlib import Path
-from typing import Optional
-from urllib.parse import unquote, urlparse
+from typing import Any, Dict, Optional
+from urllib.parse import unquote, urlparse, urlunparse
 
 import requests
 import jsonpath
@@ -72,65 +72,89 @@ def generate_autoupdate(manifest: dict) -> dict:
     merged.update(replace_in_obj(autoupdate))
     return merged
 
-def asset_regex(manifest: dict) -> Optional[re.Pattern[str]]:
-    """读取并编译 Scoop 清单中的 checkver.regex。"""
-    checkver = manifest.get("checkver")
-    releases = jsonpath.findall("$[*]", data)
-    if isinstance(checkver, dict):
-        pattern = checkver.get("regex")
-        if isinstance(pattern, str):
-            try:
-                return re.compile(pattern, re.I)
-            except re.error as exc:
-                raise ValueError(f"无效的 checkver 正则表达式: {exc}") from exc
-    return None
-
-def name_matches_asset(asset: dict, pattern: Optional[re.Pattern[str]]) -> bool:
-    """判断 Release 资源名称或 URL 文件名是否符合清单规则。"""
-    name = asset.get("name")
-    url = asset.get("url")
-    candidates = [name if isinstance(name, str) else ""]
-    if isinstance(url, str):
-        candidates.append(unquote(urlparse(url).path.rsplit("/", 1)[-1]))
-
-    if pattern is not None:
-        return any(pattern.search(candidate) for candidate in candidates)
-    return bool(candidates[0])
+def extract_filename_from_url(url: str) -> str:
+    """提取并解码 URL 中的文件名。"""
+    if not isinstance(url, str):
+        return ""
+    filename = unquote(urlparse(url.strip()).path.rsplit("/", 1)[-1])
+    return filename.strip()
 
 
+def extract_manifest_url(manifest: dict) -> str:
+    """从 manifest 中提取下载 URL，优先使用 architecture.64bit.url。"""
+    url = manifest.get("url")
+    architecture = manifest.get("architecture")
+    url_64 = None
+    if isinstance(architecture, dict):
+        arch_64 = architecture.get("64bit")
+        if isinstance(arch_64, dict):
+            url_64 = arch_64.get("url")
 
-def select_asset(release: dict, manifest: dict) -> dict:
-    """根据清单的资源正则从最新 Release 中选择唯一下载资源。"""
+    selected_url = url_64 if isinstance(url_64, str) and url_64.strip() else url
+    if not isinstance(selected_url, str) or not selected_url.strip():
+        raise ValueError("manifest 缺少 url 字段或 architecture.64bit.url 字段")
+
+    parsed = urlparse(selected_url)
+    clean_url = urlunparse((parsed.scheme, parsed.netloc, parsed.path, parsed.params, parsed.query, ""))
+    if not clean_url:
+        raise ValueError(f"无法从 url 中提取文件名: {selected_url}")
+    return clean_url
+
+
+def select_asset_by_rule(release: dict, manifest: dict) -> dict:
+    """根据 manifest 中的规则选择 release 中的 asset。"""
     assets = release.get("assets")
     if not isinstance(assets, list):
-        raise ValueError("最新 release 没有 assets 列表")
+        raise ValueError("release 中没有 assets")
 
-    pattern = asset_regex(manifest)
-    matches = [
-        asset
-        for asset in assets
-        if isinstance(asset, dict) and name_matches_asset(asset, pattern)
-    ]
+    valid_assets = [asset for asset in assets if isinstance(asset, dict)]
+    if not valid_assets:
+        raise ValueError("release 中没有可用 assets")
 
-    if not matches:
-        if pattern is None:
-            raise ValueError("最新 release 没有可用资源")
-        raise ValueError(f"没有资源名称匹配正则表达式: {pattern.pattern}")
+    checkver = manifest.get("checkver")
+    regex_str = checkver.get("regex") if isinstance(checkver, dict) else None
 
-    downloadable = [asset for asset in matches if isinstance(asset.get("url"), str)]
-    if not downloadable:
-        raise ValueError("匹配的资源没有下载 URL")
-    return downloadable[0]
+    if isinstance(regex_str, str) and regex_str.strip():
+        try:
+            pattern = re.compile(regex_str, re.IGNORECASE)
+        except re.error as exc:
+            raise ValueError(f"checkver.regex 无效: {regex_str}") from exc
 
+        for asset in valid_assets:
+            name = asset.get("name")
+            if isinstance(name, str) and pattern.search(name):
+                return asset
+        raise ValueError(f"没有 asset 的 name 匹配 checkver.regex: {regex_str}")
 
+    manifest_url = extract_manifest_url(manifest)
+    target_filename = extract_filename_from_url(manifest_url)
+    if not target_filename:
+        raise ValueError(f"无法从 manifest url 提取文件名: {manifest_url}")
+
+    target_filename = target_filename.casefold()
+    for asset in valid_assets:
+        for key in ("url", "browser_download_url"):
+            asset_url = asset.get(key)
+            if isinstance(asset_url, str):
+                asset_filename = extract_filename_from_url(asset_url)
+                print(f"Checking asset: {asset_filename} against target: {target_filename}")
+                if asset_filename.casefold() == target_filename:
+                    return asset
+
+    raise ValueError(f"没有 asset 的文件名匹配：{target_filename}")
+    
 def update_manifest(manifest: dict, release: dict, manifest_path: Path, verify: bool = True) -> bool:
     """使用最新 Release 更新 Scoop 清单，并在内容变化时保存。"""
-    asset = select_asset(release, manifest)
+
 
     tag_name = release.get("tag_name")
     if not isinstance(tag_name, str) or not tag_name.strip():
         raise ValueError("最新 release 缺少 tag_name")
-
+    manifest["version"] = tag_name
+    save_manifest(manifest_path, manifest)
+    time.sleep(2)
+    generate_autoupdate(manifest)  # 更新 autoupdate 字段中的 $version 占位符
+    asset = select_asset_by_rule(release, manifest)
     before = json.dumps(manifest, ensure_ascii=False, sort_keys=True)
     manifest["version"] = tag_name
     manifest["body"] = release.get("body")

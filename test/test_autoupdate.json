@@ -1,36 +1,17 @@
 {
-    "version": "1.4.15",
-    "description": "SwiftUI 第三方百度贴吧客户端",
-    "homepage": "https://github.com/infinityf4p/TiebaPure-iOS",
-    "license": "GPL-3.0",
-    "url": "https://github.com/infinityf4p/TiebaPure-iO.4.15/TiebaPure-v1.4.15-unsigned.ipa",
-    "hash": "sha256:28fbe31e673b1f2769043456324521afd87d04ade8d92d33832e967c19c31123",
+    "version": "v3.0.0",
+    "description": "用于静音系统内置的通话录音提示音",
+    "homepage": "https://github.com/LinkPass888/AirBeep",
+    "license": "GPL-3.0-only",
+    "notes": [
+        "This is an iOS app packaged as an unsigned .ipa - Scoop only downloads it, it cannot install it.",
+        "Sideload the file from 'scoop prefix airbeep' with iLoader, Sideloadly or AltStore on a Windows PC.",
+        "Requires an iOS version supported by AirBeep; check the upstream repository before sideloading."
+    ],
+    "url": "https://github.com/LinkPass888/AirBeep/releases/download/vv3.0.0/airbeep-vv3.0.0-unsigned.ipa",
+    "hash": "c7eff1f8613535d4ac04caa40241add4c0acd59190a134d024788531ee97afe9",
     "checkver": "github",
     "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/zufuliu/notepad4/releases/download/v$version/Notepad4_zh-Hans_x64_v$version.zip"
-            },
-            "32bit": {
-                "url": "https://github.com/zufuliu/notepad4/releases/download/v$version/Notepad4_i18n_Win32_v$version.zip"
-            },
-            "arm64": {
-                "url": "https://github.com/zufuliu/notepad4/releases/download/v$version/Notepad4_zh-Hans_ARM64_v$version.zip"
-            }
-        }
-    },
-    "notes": [
-        "Scoop only archives the iOS IPA; use iLoader or Sideloadly to install it on iOS."
-    ],
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/zufuliu/notepad4/releases/download/v1.4.15/Notepad4_zh-Hans_x64_v1.4.15.zip"
-        },
-        "32bit": {
-            "url": "https://github.com/zufuliu/notepad4/releases/download/v1.4.15/Notepad4_i18n_Win32_v1.4.15.zip"
-        },
-        "arm64": {
-            "url": "https://github.com/zufuliu/notepad4/releases/download/v1.4.15/Notepad4_zh-Hans_ARM64_v1.4.15.zip"
-        }
+        "url": "https://github.com/LinkPass888/AirBeep/releases/download/v$version/airbeep-v$version-unsigned.ipa"
     }
 }
