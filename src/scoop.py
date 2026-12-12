@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlparse
 
 import requests
 
-from githubapi import ReleaseError, get_latest_release_info
+from GitHubAPI import ReleaseError, get_latest_release_info
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
