@@ -1,16 +1,21 @@
 from __future__ import annotations
-
+import time
 import hashlib
 import json
 import os
 import re
 import sys
 from pathlib import Path
-from typing import Optional
-from urllib.parse import unquote, urlparse
+from typing import Any, Dict, Optional
+from urllib.parse import unquote, urlparse, urlunparse
+import copy
+
+SRC_DIR = Path(__file__).resolve().parent
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
 
 import requests
-
+import jsonpath
 from GitHubAPI import ReleaseError, get_latest_release_info
 
 
@@ -52,68 +57,86 @@ def github_repository(manifest: dict) -> Optional[str]:
             return f"{match.group(1)}/{match.group(2)}"
     return None
 
+def generate_autoupdate(manifest: dict) -> dict:
+    """用 version 替换 autoupdate 字段中的 $version 占位符，返回新 manifest。"""
+    version = manifest.get("version")
+    autoupdate = manifest.get("autoupdate")
+    if not isinstance(autoupdate, dict) or not isinstance(version, str) or not version.strip():
+        return copy.deepcopy(manifest)
+
+    def replace_in_obj(obj: Any) -> Any:
+        if isinstance(obj, str):
+            return obj.replace("v$version", f"v{version}").replace("$version", version)
+        if isinstance(obj, dict):
+            return {key: replace_in_obj(value) for key, value in obj.items()}
+        if isinstance(obj, list):
+            return [replace_in_obj(value) for value in obj]
+        return obj
+
+    merged = copy.deepcopy(manifest)
+    merged.update(replace_in_obj(autoupdate))
+    return merged
+
+def extract_filename_from_url(url: str) -> str:
+    """提取并解码 URL 中的文件名。"""
+    if not isinstance(url, str):
+        return ""
+    filename = unquote(urlparse(url.strip()).path.rsplit("/", 1)[-1])
+    return filename.strip()
+
+
+def extract_manifest_url(manifest: dict) -> str:
+    """从 manifest 中提取下载 URL，优先使用 architecture.64bit.url。"""
+    url = manifest.get("url")
+    architecture = manifest.get("architecture")
+    url_64 = None
+    if isinstance(architecture, dict):
+        arch_64 = architecture.get("64bit")
+        if isinstance(arch_64, dict):
+            url_64 = arch_64.get("url")
+
+    selected_url = url_64 if isinstance(url_64, str) and url_64.strip() else url
+    if not isinstance(selected_url, str) or not selected_url.strip():
+        raise ValueError("manifest 缺少 url 字段或 architecture.64bit.url 字段")
+
+    parsed = urlparse(selected_url)
+    clean_url = urlunparse((parsed.scheme, parsed.netloc, parsed.path, parsed.params, parsed.query, ""))
+    if not clean_url:
+        raise ValueError(f"无法从 url 中提取文件名: {selected_url}")
+    return clean_url
+
 
 def asset_regex(manifest: dict) -> Optional[re.Pattern[str]]:
-    """读取并编译 Scoop 清单中的 checkver.regex。"""
+    """读取 checkver.regex 并编译为忽略大小写的正则。"""
     checkver = manifest.get("checkver")
-    if isinstance(checkver, dict):
-        pattern = checkver.get("regex")
-        if isinstance(pattern, str):
-            try:
-                return re.compile(pattern, re.I)
-            except re.error as exc:
-                raise ValueError(f"无效的 checkver 正则表达式: {exc}") from exc
-    return None
+    regex_str = checkver.get("regex") if isinstance(checkver, dict) else None
+    if not isinstance(regex_str, str) or not regex_str.strip():
+        return None
+    regex_str = regex_str.replace("\\\\.", "\\.").replace("\\\\/", "\\/")
+    try:
+        return re.compile(regex_str, re.IGNORECASE)
+    except re.error as exc:
+        raise ValueError(f"checkver.regex 无效: {regex_str}") from exc
 
 
 def name_matches_asset(asset: dict, pattern: Optional[re.Pattern[str]]) -> bool:
-    """判断 Release 资源名称或 URL 文件名是否符合清单规则。"""
+    """按正则匹配 asset 名称或下载 URL 文件名；无正则时匹配任意 asset。"""
+    if pattern is None:
+        return True
     name = asset.get("name")
-    url = asset.get("url")
-    candidates = [name if isinstance(name, str) else ""]
-    if isinstance(url, str):
-        candidates.append(unquote(urlparse(url).path.rsplit("/", 1)[-1]))
-
-    if pattern is not None:
-        return any(pattern.search(candidate) for candidate in candidates)
-    return bool(candidates[0])
-
-
-def select_asset(release: dict, manifest: dict) -> dict:
-    """根据清单的资源正则从最新 Release 中选择唯一下载资源。"""
-    assets = release.get("assets")
-    if not isinstance(assets, list):
-        raise ValueError("最新 release 没有 assets 列表")
-
-    pattern = asset_regex(manifest)
-    matches = [
-        asset
-        for asset in assets
-        if isinstance(asset, dict) and name_matches_asset(asset, pattern)
-    ]
-
-    if not matches:
-        if pattern is None:
-            raise ValueError("最新 release 没有可用资源")
-        raise ValueError(f"没有资源名称匹配正则表达式: {pattern.pattern}")
-
-    downloadable = [asset for asset in matches if isinstance(asset.get("url"), str)]
-    if not downloadable:
-        raise ValueError("匹配的资源没有下载 URL")
-    return downloadable[0]
+    if isinstance(name, str) and pattern.search(name):
+        return True
+    for key in ("url", "browser_download_url"):
+        url = asset.get(key)
+        if isinstance(url, str) and pattern.search(extract_filename_from_url(url)):
+            return True
+    return False
 
 
-def normalize_version(tag_name: str) -> str:
-    """移除 Release 标签常见的首个 v 前缀，得到 Scoop 版本号。"""
-    version = tag_name.strip()
-    version = re.sub(r"^[vV]", "", version)
-    return version
-
-
-def download_sha256(url: str, verify: bool = True) -> str:
-    """流式下载资源并返回 SHA256 十六进制摘要。"""
+def download_sha256(url: str) -> str:
+    """流式下载文件并计算 SHA-256，避免将整个文件载入内存。"""
     digest = hashlib.sha256()
-    response = requests.get(url, stream=True, timeout=60, verify=verify)
+    response = requests.get(url, stream=True, timeout=60)
     response.raise_for_status()
     for chunk in response.iter_content(chunk_size=1024 * 1024):
         if chunk:
@@ -121,35 +144,79 @@ def download_sha256(url: str, verify: bool = True) -> str:
     return digest.hexdigest()
 
 
-def update_manifest(manifest: dict, release: dict, manifest_path: Path, verify: bool = True) -> bool:
-    """使用最新 Release 更新 Scoop 清单，并在内容变化时保存。"""
-    asset = select_asset(release, manifest)
-    asset_url = asset["url"]
+def select_asset(release: dict, manifest: dict) -> dict:
+    """兼容旧函数名的 asset 选择入口。"""
+    return select_asset_by_rule(release, manifest)
 
+
+def select_asset_by_rule(release: dict, manifest: dict) -> dict:
+    """根据 manifest 的 checkver.regex 或当前 URL 文件名选择 release asset。"""
+    assets = release.get("assets")
+    if not isinstance(assets, list):
+        raise ValueError("release 中没有 assets")
+
+    valid_assets = [asset for asset in assets if isinstance(asset, dict)]
+    if not valid_assets:
+        raise ValueError("release 中没有可用 assets")
+
+    pattern = asset_regex(manifest)
+    if pattern is not None:
+        for asset in valid_assets:
+            if name_matches_asset(asset, pattern):
+                return asset
+        raise ValueError(f"没有 asset 的 name 匹配 checkver.regex: {pattern.pattern}")
+
+    manifest_url = extract_manifest_url(manifest)
+    target_filename = extract_filename_from_url(manifest_url).casefold()
+    if not target_filename:
+        raise ValueError(f"无法从 manifest url 提取文件名: {manifest_url}")
+
+    for asset in valid_assets:
+        for key in ("url", "browser_download_url"):
+            asset_url = asset.get(key)
+            if isinstance(asset_url, str):
+                asset_filename = extract_filename_from_url(asset_url).casefold()
+                if asset_filename == target_filename:
+                    return asset
+
+    raise ValueError(f"没有 asset 的文件名匹配：{target_filename}")
+
+def normalize_version(tag_name: str) -> str:
+    """移除 Release 标签常见的首个 v 前缀，得到 Scoop 版本号。"""
+    version = tag_name.strip()
+    version = re.sub(r"^[vV]", "", version)
+    return version
+
+def update_manifest(manifest: dict, release: dict, manifest_path: Path, verify: bool = True) -> bool:
+    """使用最新 Release 更新 Scoop 清单，并只在内容变化时写入一次。"""
     tag_name = release.get("tag_name")
     if not isinstance(tag_name, str) or not tag_name.strip():
         raise ValueError("最新 release 缺少 tag_name")
 
-    version = normalize_version(tag_name)
-    sha256 = download_sha256(asset_url, verify=verify)
+    updated = copy.deepcopy(manifest)
+    updated["version"] = normalize_version(tag_name)
+    updated = generate_autoupdate(updated)
+    asset = select_asset_by_rule(release, updated)
 
-    before = json.dumps(manifest, ensure_ascii=False, sort_keys=True)
-    manifest["version"] = version
-    manifest["url"] = asset_url
-    manifest["hash"] = f"sha256:{sha256}"
-    manifest["body"] = release.get("body")
-    manifest["updated_at"] = release.get("updated_at")
-    manifest["size"] = asset.get("size")
-    manifest["asset_updated_at"] = asset.get("updated_at")
-    manifest["name"] = asset.get("name")
+    before = json.dumps(updated, ensure_ascii=False, sort_keys=True)
+    asset_url = asset.get("browser_download_url") or asset.get("url")
+    digest = asset.get("digest")
+    if not isinstance(digest, str) or not digest:
+        downloaded = download_sha256(asset_url) if verify and isinstance(asset_url, str) else None
+        digest = f"sha256:{downloaded}" if downloaded else asset.get("hash")
 
-    autoupdate = manifest.get("autoupdate")
-    if isinstance(autoupdate, dict):
-        autoupdate["url"] = asset_url
+    updated["body"] = release.get("body")
+    updated["updated_at"] = release.get("updated_at")
+    updated["size"] = asset.get("size")
+    updated["name"] = asset.get("name")
+    updated["url"] = asset_url
+    updated["asset_updated_at"] = asset.get("updated_at")
+    if digest:
+        updated["hash"] = digest
 
-    after = json.dumps(manifest, ensure_ascii=False, sort_keys=True)
+    after = json.dumps(updated, ensure_ascii=False, sort_keys=True)
     if before != after:
-        save_manifest(manifest_path, manifest)
+        save_manifest(manifest_path, updated)
     return before != after
 
 def iter_manifest_paths(bucket_dir: Path) -> list[Path]:
@@ -172,7 +239,7 @@ def main() -> int:
             continue
 
         try:
-            print(f"开始处理: {manifest_path}", file=sys.stderr)
+            print(f"开始处理: {manifest_path.name}", file=sys.stderr)
             manifest = load_manifest(manifest_path)
             repository = github_repository(manifest)
             if not repository:

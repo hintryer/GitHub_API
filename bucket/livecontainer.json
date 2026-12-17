@@ -1,25 +1,25 @@
 {
     "version": "nightly",
-    "prerelease": true,
     "description": "开源电脑端侧载助手工具。",
     "homepage": "https://github.com/LiveContainer/LiveContainer",
     "license": "AGPL-3.0",
     "url": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa",
-    "hash": "sha256:93b87a10032519c51a37b404a5fab6f35633aea80aa439443453952fcf93982c",
+    "hash": "sha256:5bf7e4c13be58faca00706fc9d89e6d31e6e87613a9a9f4bfafbe2d5ee619eaa",
     "checkver": {
         "github": "LiveContainer/LiveContainer",
         "regex": "LiveContainer\\+SideStore\\.ipa"
     },
     "autoupdate": {
-        "url": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa"
+        "url": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer+SideStore.ipa"
     },
     "notes": [
         "This is an iOS/iPadOS IPA package bundled with SideStore.",
         "It cannot run on Windows; use SideStore, AltStore, or another iOS sideloading tool."
     ],
-    "body": "**Commit:** [5e25b29094b47cce3112de078d5cf63ac363bb8d](https://github.com/LiveContainer/LiveContainer/commit/5e25b29094b47cce3112de078d5cf63ac363bb8d)\n**Message:** show device model in sidestore info overlay, bump version\n\nThis is a nightly release [created automatically with GitHub Actions workflow](https://github.com/LiveContainer/LiveContainer/actions/runs/47486313520/attempts/1).",
-    "updated_at": "2026-12-05T05:58:10Z",
-    "size": 22028267,
-    "asset_updated_at": "2026-12-05T05:58:10Z",
-    "name": "LiveContainer+SideStore.ipa"
+    "prerelease": true,
+    "body": "**Commit:** [5c4900e1f20d802c043646f55c93c66dcd131db0](https://github.com/LiveContainer/LiveContainer/commit/5c4900e1f20d802c043646f55c93c66dcd131db0)\n**Message:** fix #1794\n\nThis is a nightly release [created automatically with GitHub Actions workflow](https://github.com/LiveContainer/LiveContainer/actions/runs/49201207089/attempts/1).",
+    "updated_at": "2026-12-14T02:54:47Z",
+    "size": 22030240,
+    "name": "LiveContainer+SideStore.ipa",
+    "asset_updated_at": "2026-12-14T02:54:47Z"
 }

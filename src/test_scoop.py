@@ -6,6 +6,7 @@ import re
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
 import scoop as scoop
+import GitHubAPI as GitHubAPI
 
 class TestScoop(unittest.TestCase):
     def test_load_and_save_manifest(self):
@@ -93,6 +94,19 @@ class TestScoop(unittest.TestCase):
         with patch.object(Path, "glob", return_value=[Path("a.json"), Path("b.json")]):
             result = scoop.iter_manifest_paths(Path("bucket"))
             self.assertEqual(result, [Path("a.json"), Path("b.json")])
+def test_generate_autoupdate():
+    manifestpath = Path("./bucket/airbeep.json")
+    resultpath = Path("./test/test_autoupdate.json")
+    manifest = scoop.load_manifest(manifestpath)
+    result = scoop.generate_autoupdate(manifest)
+    scoop.save_manifest(resultpath, result)
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+def test_extract_manifest_url():
+    manifestpath = Path("./test/test_manifest.json")
+    manifest = scoop.load_manifest(manifestpath)
+    url = scoop.extract_manifest_url(manifest)
+    print(f"Extracted URL: {url}")
 
 if __name__ == "__main__":
-    unittest.main()
+    test_generate_autoupdate()
+    # test_extract_manifest_url()
