@@ -1,10 +1,7 @@
-import json
+
 import os
 import re
-from pathlib import Path
-from typing import  Optional, Union
 from datetime import datetime, timezone
-
 import requests
 import jsonpath
 
@@ -14,7 +11,7 @@ class ReleaseError(RuntimeError):
     """GitHub release 操作失败时抛出的业务异常。"""
 
 
-def _release_api_url(repo: Optional[str] = None) -> str:
+def _release_api_url(repo: str | None = None) -> str:
     base = (repo or "").strip().rstrip("/")
     if "/releases" in base:
         return base
@@ -26,7 +23,7 @@ def _release_api_url(repo: Optional[str] = None) -> str:
             return f"https://api.github.com/repos/{match.group(1)}/releases"
     return f"https://api.github.com/repos/{base}/releases"
 
-def get_releases(repo: Optional[str] = None) -> list[dict]:
+def get_releases(repo: str | None = None) -> list[dict]:
     """获取仓库的全部 GitHub releases。"""
     headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
@@ -54,7 +51,7 @@ def get_releases(repo: Optional[str] = None) -> list[dict]:
         raise ReleaseError("GitHub 返回了无效的版本数据")
     return payload
 
-def getReleases(repo: Optional[str] = None) -> list[dict]:
+def getReleases(repo: str | None = None) -> list[dict]:
     """兼容旧版本的驼峰式函数名."""
     return get_releases(repo=repo)
 
@@ -73,10 +70,10 @@ def _published_time(release: dict) -> float:
         return 0.0
 
 def get_latest_release(
-    repo: Optional[str] = None,
+    repo: str | None = None,
     include_draft: bool = False,
     include_prerelease: bool = False,
-) -> Optional[dict]:
+) -> dict | None:
     """使用 python-jsonpath 读取本地 releases JSON，并获取最新符合条件的 release。"""
     data = get_releases(repo=repo)
     releases = jsonpath.findall("$[*]", data)
@@ -126,10 +123,10 @@ def extract_release_info(release: dict) -> dict:
 
 
 def get_latest_release_info(
-    repo: Optional[str] = None,
+    repo: str | None = None,
     include_draft: bool = False,
     include_prerelease: bool = False,
-) -> Optional[dict]:
+) -> dict | None:
     """获取最新 release，并提取所需字段摘要。"""
     latest = get_latest_release(
         repo=repo,
