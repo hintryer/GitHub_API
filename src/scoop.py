@@ -1,21 +1,14 @@
 from __future__ import annotations
-import time
 import hashlib
 import json
-import os
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Optional
 from urllib.parse import unquote, urlparse, urlunparse
 import copy
 
-SRC_DIR = Path(__file__).resolve().parent
-if str(SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(SRC_DIR))
-
 import requests
-import jsonpath
 from GitHubAPI import ReleaseError, get_latest_release_info
 
 
