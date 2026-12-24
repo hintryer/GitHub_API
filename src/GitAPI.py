@@ -76,6 +76,9 @@ def git_commit(    message: Optional[str] = None,    cwd: Optional[PathValue] = 
     return True
 
 
+commit_message = git_commit
+
+
 def git_push(remote: str = "origin",branch: Optional[str] = None,cwd: Optional[PathValue] = None,) -> str:
     """推送到远程仓库，可指定分支。"""
     remote = remote.strip()

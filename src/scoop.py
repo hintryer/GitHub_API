@@ -24,6 +24,20 @@ except ImportError:
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BUCKET_DIR = PROJECT_ROOT / "bucket"
 
+
+def load_manifest(path: Path) -> dict:
+    """读取并校验一个 Scoop JSON 清单。"""
+    data = load_json(path)
+    if not isinstance(data, dict):
+        raise ValueError("Scoop 清单顶层必须是 JSON 对象")
+    return data
+
+
+def save_manifest(path: Path, manifest: dict) -> None:
+    """将 Scoop 清单写入磁盘。"""
+    save_json(manifest, path)
+
+
 def github_repository(manifest: dict) -> Optional[str]:
     """从 checkver.github、homepage 或 url 中识别 GitHub 仓库。"""
     checkver = manifest.get("checkver")
@@ -39,6 +53,7 @@ def github_repository(manifest: dict) -> Optional[str]:
         if match:
             return f"{match.group(1)}/{match.group(2)}"
     return None
+
 
 def generate_autoupdate(manifest: dict) -> dict:
     """用 version 替换 autoupdate 字段中的 $version 占位符，返回新 manifest。"""
@@ -59,6 +74,7 @@ def generate_autoupdate(manifest: dict) -> dict:
     merged = copy.deepcopy(manifest)
     merged.update(replace_in_obj(autoupdate))
     return merged
+
 
 def extract_filename_from_url(url: str) -> str:
     """提取并解码 URL 中的文件名。"""
@@ -164,11 +180,13 @@ def select_asset_by_rule(release: dict, manifest: dict) -> dict:
 
     raise ValueError(f"没有 asset 的文件名匹配：{target_filename}")
 
+
 def normalize_version(tag_name: str) -> str:
     """移除 Release 标签常见的首个 v 前缀，得到 Scoop 版本号。"""
     version = tag_name.strip()
     version = re.sub(r"^[vV]", "", version)
     return version
+
 
 def update_manifest(manifest: dict, release: dict, manifest_path: Path, verify: bool = True) -> bool:
     """使用最新 Release 更新 Scoop 清单，并只在内容变化时写入一次。"""
@@ -199,8 +217,9 @@ def update_manifest(manifest: dict, release: dict, manifest_path: Path, verify: 
 
     after = json.dumps(updated, ensure_ascii=False, sort_keys=True)
     if before != after:
-        save_json(manifest_path, updated)
+        save_manifest(manifest_path, updated)
     return before != after
+
 
 def iter_manifest_paths(bucket_dir: Path) -> list[Path]:
     """枚举 bucket 文件夹中的全部 JSON 清单。"""
@@ -223,7 +242,7 @@ def main() -> int:
 
         try:
             print(f"开始处理: {manifest_path.name}", file=sys.stderr)
-            manifest = load_json(manifest_path)
+            manifest = load_manifest(manifest_path)
             repository = github_repository(manifest)
             if not repository:
                 raise ValueError("无法从 checkver.github 或 homepage 识别 GitHub 仓库")

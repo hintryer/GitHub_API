@@ -15,11 +15,10 @@ class TestScoop(unittest.TestCase):
         with patch.object(Path, "open", m):
             result = scoop.load_manifest(Path("fake.json"))
             self.assertEqual(result, manifest)
-        # save_manifest should write and replace
-        with patch.object(Path, "write_text") as wt, patch.object(Path, "replace") as rp:
+        # save_manifest should delegate to the atomic JSON saver
+        with patch("scoop.save_json") as mock_save:
             scoop.save_manifest(Path("fake.json"), manifest)
-            wt.assert_called()
-            rp.assert_called()
+            mock_save.assert_called_once_with(manifest, Path("fake.json"))
 
     def test_github_repository(self):
         m = {"checkver": {"github": "owner/repo"}}
