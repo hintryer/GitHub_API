@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import argparse
 import subprocess
 from datetime import datetime
 from os import PathLike
@@ -9,7 +8,11 @@ from typing import Iterable, Optional, Sequence, Union
 PathValue = Union[str, PathLike[str]]
 
 
-def run_git(args: Sequence[str], cwd: Optional[PathValue] = None, timeout: Optional[float] = None) -> str:
+def run_git(
+    args: Sequence[str],
+    cwd: Optional[PathValue] = None,
+    timeout: Optional[float] = None,
+) -> str:
     """在指定目录执行 Git 命令，并返回去除首尾空白后的标准输出。"""
     if not args:
         raise ValueError("Git 参数不能为空")
@@ -40,7 +43,7 @@ def run_git(args: Sequence[str], cwd: Optional[PathValue] = None, timeout: Optio
     return result.stdout.strip()
 
 
-def git_add(paths: Optional[Iterable[PathValue]] = None, cwd: Optional[PathValue] = None) -> str:
+def git_add(paths: Optional[Iterable[PathValue]] = None,cwd: Optional[PathValue] = None,) -> str:
     """暂存指定路径；未传路径时默认执行 git add -- .。"""
     if paths is None:
         path_items = ["."]
@@ -55,13 +58,13 @@ def git_add(paths: Optional[Iterable[PathValue]] = None, cwd: Optional[PathValue
     return run_git(["add", "--", *path_items], cwd=cwd)
 
 
-def commit_message(message: Optional[str] = None, push: bool = False, cwd: Optional[PathValue] = None) -> bool:
-    """暂存全部变更并提交；没有暂存变更时不创建空提交。"""
+def git_commit(    message: Optional[str] = None,    cwd: Optional[PathValue] = None,) -> bool:
+    """
+    提交已暂存变更；没有暂存变更时不创建空提交。
+    """
     msg = (message or f"autoupdate {datetime.now():%Y-%m-%d %H:%M:%S}").strip()
     if not msg:
         raise ValueError("提交信息不能为空")
-
-    git_add(cwd=cwd)
 
     staged = run_git(["diff", "--cached", "--name-only"], cwd=cwd)
     if not staged:
@@ -70,14 +73,10 @@ def commit_message(message: Optional[str] = None, push: bool = False, cwd: Optio
 
     run_git(["commit", "-m", msg], cwd=cwd)
     print("✅ commit 完成：", msg)
-
-    if push:
-        git_push(cwd=cwd)
-
     return True
 
 
-def git_push(remote: str = "origin", branch: Optional[str] = None, cwd: Optional[PathValue] = None) -> str:
+def git_push(remote: str = "origin",branch: Optional[str] = None,cwd: Optional[PathValue] = None,) -> str:
     """推送到远程仓库，可指定分支。"""
     remote = remote.strip()
     if not remote:
@@ -96,29 +95,31 @@ def git_push(remote: str = "origin", branch: Optional[str] = None, cwd: Optional
     return result
 
 
-commit_massage = commit_message
-
-
-def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="轻量 Git 提交与推送工具")
-    parser.add_argument("-m", "--message", help="提交信息")
-    parser.add_argument("--push", action="store_true", help="提交后推送")
-    parser.add_argument("--remote", default="origin", help="推送目标远程仓库")
-    parser.add_argument("--branch", help="推送分支")
-    parser.add_argument("--cwd", help="Git 工作目录")
-    return parser
+def git_auto(
+    paths: Optional[Iterable[PathValue]] = None,
+    commit_msg: Optional[str] = None,
+    remote: str = "origin",
+    branch: Optional[str] = None,
+    cwd: Optional[PathValue] = None,
+) -> int:
+    """一键：add → commit（有变更才提交）→ push"""
+    git_add(paths=paths, cwd=cwd)
+    committed = git_commit(message=commit_msg, cwd=cwd)
+    if committed:
+        git_push(remote=remote, branch=branch, cwd=cwd)
+    return 0
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    args = build_parser().parse_args(argv)
+    """
+    简单命令行入口。如果你想要命令行参数解析（自定义 message、路径），可以在这里加 argparse。
+    这里默认就是当前目录一键提交推送。
+    """
     try:
-        committed = commit_message(args.message, push=False, cwd=args.cwd)
-        if args.push and committed:
-            git_push(args.remote, args.branch, cwd=args.cwd)
-    except (RuntimeError, ValueError) as exc:
-        print(f"Git 操作失败：{exc}")
+        return git_auto()
+    except Exception as e:
+        print(f"❌ 错误：{e}")
         return 1
-    return 0
 
 
 if __name__ == "__main__":
