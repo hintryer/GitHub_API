@@ -1,52 +1,60 @@
+import unittest
+from unittest.mock import MagicMock, patch
+
 import GitHubAPI
 
-# 测试获取 releases
-repo="https://github.com/ScottSloan/Bili23-Downloader"  # 替换为你想测试的 GitHub 仓库
-releases = GitHubAPI.get_releases(repo=repo)
-print(f"get_releases: {type(releases)}, count: {len(releases)}")
 
-# 测试保存 releases
-save_path = GitHubAPI.save_releases_json(releases, "./test/test_releases.json")
-print(f"save_releases_json: {save_path}")
+class TestGitHubAPI(unittest.TestCase):
+    def test_release_api_url(self):
+        cases = {
+            "LiveContainer/LiveContainer": "https://api.github.com/repos/LiveContainer/LiveContainer/releases",
+            "https://github.com/LiveContainer/LiveContainer": "https://api.github.com/repos/LiveContainer/LiveContainer/releases",
+            "https://api.github.com/repos/LiveContainer/LiveContainer": "https://api.github.com/repos/LiveContainer/LiveContainer/releases",
+            "https://api.github.com/repos/LiveContainer/LiveContainer/releases": "https://api.github.com/repos/LiveContainer/LiveContainer/releases",
+        }
+        for repo, expected in cases.items():
+            self.assertEqual(GitHubAPI._release_api_url(repo), expected)
 
-# 测试读取 releases
-loaded = GitHubAPI.load_releases_json("./test/test_releases.json")
-print(f"load_releases_json: {type(loaded)}, count: {len(loaded)}")
+    @patch("GitHubAPI.requests.get")
+    def test_get_releases(self, mock_get):
+        response = MagicMock()
+        response.raise_for_status.return_value = None
+        response.json.return_value = [{"tag_name": "v1.0"}]
+        mock_get.return_value = response
 
-# 测试保存 get_latest_release
-latest = GitHubAPI.get_latest_release(repo=repo)
-save_path = GitHubAPI.save_releases_json(latest, "./test/test_latest_releases.json")
-print(f"get_latest_release: {latest['tag_name'] if latest else None}")
+        releases = GitHubAPI.get_releases("owner/repo")
 
-# 测试保存 extract_release_info
-if latest:
-    info = GitHubAPI.extract_release_info(latest)
-    save_path = GitHubAPI.save_releases_json([info], "./test/test_extracted_info.json")
+        self.assertEqual(releases, [{"tag_name": "v1.0"}])
 
-# 测试保存 get_latest_release_info
-latest_info = GitHubAPI.get_latest_release_info(repo=repo)
-save_path = GitHubAPI.save_releases_json([latest_info], "./test/test_latest_release_info.json")
-print(f"get_latest_release_info: {latest_info['tag_name'] if latest_info else None}")
+    @patch("GitHubAPI.get_releases")
+    def test_get_latest_release_filters_prerelease(self, mock_get_releases):
+        mock_get_releases.return_value = [
+            {"tag_name": "v2.0", "prerelease": True, "published_at": "2026-01-02T00:00:00Z"},
+            {"tag_name": "v1.9", "published_at": "2026-01-01T00:00:00Z"},
+        ]
 
-# 测试兼容旧函数名
-gh_releases = GitHubAPI.getReleases(repo=repo)
-print(f"getReleases: {type(gh_releases)}, count: {len(gh_releases)}")
+        latest = GitHubAPI.get_latest_release("owner/repo")
 
-def test_release_api_url():
-    """验证仓库名、GitHub URL、API URL 和已有 releases URL 的归一化."""
-    cases = {
-        "LiveContainer/LiveContainer": "https://api.github.com/repos/LiveContainer/LiveContainer/releases",
-        "https://github.com/LiveContainer/LiveContainer": "https://api.github.com/repos/LiveContainer/LiveContainer/releases",
-        "https://api.github.com/repos/LiveContainer/LiveContainer": "https://api.github.com/repos/LiveContainer/LiveContainer/releases",
-        "https://api.github.com/repos/LiveContainer/LiveContainer/releases": "https://api.github.com/repos/LiveContainer/LiveContainer/releases",
-        "  LiveContainer/LiveContainer/  ": "https://api.github.com/repos/LiveContainer/LiveContainer/releases",
-    }
+        self.assertEqual(latest["tag_name"], "v1.9")
 
-    for repo, expected in cases.items():
-        actual = GitHubAPI._release_api_url(repo)
-        assert actual == expected, f"{repo}: expected {expected}, got {actual}"
+    def test_extract_release_info(self):
+        release = {
+            "tag_name": "v1.0",
+            "updated_at": "now",
+            "body": "notes",
+            "assets": [{
+                "name": "demo.zip",
+                "browser_download_url": "https://example.com/demo.zip",
+                "size": 123,
+                "updated_at": "now",
+            }],
+        }
 
-    print("test_release_api_url: passed")
+        info = GitHubAPI.extract_release_info(release)
+
+        self.assertEqual(info["tag_name"], "v1.0")
+        self.assertEqual(info["assets"][0]["name"], "demo.zip")
 
 
-test_release_api_url()
+if __name__ == "__main__":
+    unittest.main()

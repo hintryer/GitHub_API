@@ -1,4 +1,6 @@
 from __future__ import annotations
+
+import copy
 import hashlib
 import json
 import re
@@ -6,10 +8,13 @@ import sys
 from pathlib import Path
 from typing import Any, Optional
 from urllib.parse import unquote, urlparse, urlunparse
-import copy
 
 import requests
-from GitHubAPI import ReleaseError, get_latest_release_info
+
+try:
+    from .GitHubAPI import ReleaseError, get_latest_release_info
+except ImportError:
+    from GitHubAPI import ReleaseError, get_latest_release_info
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -258,6 +263,7 @@ def main() -> int:
 
     if failures:
         print(f"共 {failures} 个清单更新失败，其余清单已继续处理", file=sys.stderr)
+        return 1
     return 0
 
 
