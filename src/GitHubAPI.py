@@ -3,15 +3,9 @@ from __future__ import annotations
 import os
 import re
 from datetime import datetime, timezone
-from pathlib import Path
 from typing import Any
 
 import requests
-
-try:
-    from .API import load_json, save_json
-except ImportError:
-    from API import load_json, save_json
 
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
 
@@ -133,13 +127,3 @@ def get_latest_release_info(
         include_prerelease=include_prerelease,
     )
     return extract_release_info(latest) if latest is not None else None
-
-
-def save_releases_json(data: list[dict[str, Any]] | dict[str, Any], file_path: str | Path) -> Path:
-    """兼容旧接口：保存 releases JSON。"""
-    return save_json(data, file_path)
-
-
-def load_releases_json(file_path: str | Path = "./releases.json") -> list[dict[str, Any]] | dict[str, Any]:
-    """兼容旧接口：读取 releases JSON。"""
-    return load_json(file_path)

@@ -16,28 +16,13 @@ try:
 except ImportError:
     from GitHubAPI import ReleaseError, get_latest_release_info
 
+try:
+    from .API import load_json, save_json
+except ImportError:
+    from API import load_json, save_json
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BUCKET_DIR = PROJECT_ROOT / "bucket"
-
-def load_manifest(path: Path) -> dict:
-    """读取并校验一个 Scoop JSON 清单。"""
-    with path.open("r", encoding="utf-8") as file:
-        manifest = json.load(file)
-    if not isinstance(manifest, dict):
-        raise ValueError("Scoop 清单顶层必须是 JSON 对象")
-    return manifest
-
-
-def save_manifest(path: Path, manifest: dict) -> None:
-    """将清单原子写入磁盘，避免更新时留下损坏文件。"""
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=4) + "\n",
-        encoding="utf-8",
-    )
-    temporary.replace(path)
-
 
 def github_repository(manifest: dict) -> Optional[str]:
     """从 checkver.github、homepage 或 url 中识别 GitHub 仓库。"""
@@ -214,7 +199,7 @@ def update_manifest(manifest: dict, release: dict, manifest_path: Path, verify: 
 
     after = json.dumps(updated, ensure_ascii=False, sort_keys=True)
     if before != after:
-        save_manifest(manifest_path, updated)
+        save_json(manifest_path, updated)
     return before != after
 
 def iter_manifest_paths(bucket_dir: Path) -> list[Path]:
@@ -238,7 +223,7 @@ def main() -> int:
 
         try:
             print(f"开始处理: {manifest_path.name}", file=sys.stderr)
-            manifest = load_manifest(manifest_path)
+            manifest = load_json(manifest_path)
             repository = github_repository(manifest)
             if not repository:
                 raise ValueError("无法从 checkver.github 或 homepage 识别 GitHub 仓库")
