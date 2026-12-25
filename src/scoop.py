@@ -21,38 +21,25 @@ try:
 except ImportError:
     from API import load_json, save_json
 
+try:
+    from .manifest import (
+        asset_regex,
+        extract_filename_from_url,
+        extract_manifest_url,
+        github_repository,
+        normalize_version,
+    )
+except ImportError:
+    from manifest import (
+        asset_regex,
+        extract_filename_from_url,
+        extract_manifest_url,
+        github_repository,
+        normalize_version,
+    )
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BUCKET_DIR = PROJECT_ROOT / "bucket"
-
-
-def load_manifest(path: Path) -> dict:
-    """读取并校验一个 Scoop JSON 清单。"""
-    data = load_json(path)
-    if not isinstance(data, dict):
-        raise ValueError("Scoop 清单顶层必须是 JSON 对象")
-    return data
-
-
-def save_manifest(path: Path, manifest: dict) -> None:
-    """将 Scoop 清单写入磁盘。"""
-    save_json(manifest, path)
-
-
-def github_repository(manifest: dict) -> Optional[str]:
-    """从 checkver.github、homepage 或 url 中识别 GitHub 仓库。"""
-    checkver = manifest.get("checkver")
-    if isinstance(checkver, dict):
-        github = checkver.get("github")
-        if isinstance(github, str) and github.strip():
-            return github.strip().strip("/")
-
-    for value in (manifest.get("homepage"), manifest.get("url")):
-        if not isinstance(value, str):
-            continue
-        match = re.search(r"github\.com/([^/]+)/([^/]+)", value, re.I)
-        if match:
-            return f"{match.group(1)}/{match.group(2)}"
-    return None
 
 
 def generate_autoupdate(manifest: dict) -> dict:
@@ -72,50 +59,15 @@ def generate_autoupdate(manifest: dict) -> dict:
         return obj
 
     merged = copy.deepcopy(manifest)
-    merged.update(replace_in_obj(autoupdate))
+    transformed = replace_in_obj(autoupdate)
+    if not isinstance(transformed, dict):
+        return merged
+
+    # Scoop 的 autoupdate.hash 是校验方式配置，不应覆盖清单已有的 hash 值。
+    for key, value in transformed.items():
+        if key != "hash":
+            merged[key] = value
     return merged
-
-
-def extract_filename_from_url(url: str) -> str:
-    """提取并解码 URL 中的文件名。"""
-    if not isinstance(url, str):
-        return ""
-    filename = unquote(urlparse(url.strip()).path.rsplit("/", 1)[-1])
-    return filename.strip()
-
-
-def extract_manifest_url(manifest: dict) -> str:
-    """从 manifest 中提取下载 URL，优先使用 architecture.64bit.url。"""
-    url = manifest.get("url")
-    architecture = manifest.get("architecture")
-    url_64 = None
-    if isinstance(architecture, dict):
-        arch_64 = architecture.get("64bit")
-        if isinstance(arch_64, dict):
-            url_64 = arch_64.get("url")
-
-    selected_url = url_64 if isinstance(url_64, str) and url_64.strip() else url
-    if not isinstance(selected_url, str) or not selected_url.strip():
-        raise ValueError("manifest 缺少 url 字段或 architecture.64bit.url 字段")
-
-    parsed = urlparse(selected_url)
-    clean_url = urlunparse((parsed.scheme, parsed.netloc, parsed.path, parsed.params, parsed.query, ""))
-    if not clean_url:
-        raise ValueError(f"无法从 url 中提取文件名: {selected_url}")
-    return clean_url
-
-
-def asset_regex(manifest: dict) -> Optional[re.Pattern[str]]:
-    """读取 checkver.regex 并编译为忽略大小写的正则。"""
-    checkver = manifest.get("checkver")
-    regex_str = checkver.get("regex") if isinstance(checkver, dict) else None
-    if not isinstance(regex_str, str) or not regex_str.strip():
-        return None
-    regex_str = regex_str.replace("\\\\.", "\\.").replace("\\\\/", "\\/")
-    try:
-        return re.compile(regex_str, re.IGNORECASE)
-    except re.error as exc:
-        raise ValueError(f"checkver.regex 无效: {regex_str}") from exc
 
 
 def name_matches_asset(asset: dict, pattern: Optional[re.Pattern[str]]) -> bool:
@@ -181,13 +133,6 @@ def select_asset_by_rule(release: dict, manifest: dict) -> dict:
     raise ValueError(f"没有 asset 的文件名匹配：{target_filename}")
 
 
-def normalize_version(tag_name: str) -> str:
-    """移除 Release 标签常见的首个 v 前缀，得到 Scoop 版本号。"""
-    version = tag_name.strip()
-    version = re.sub(r"^[vV]", "", version)
-    return version
-
-
 def update_manifest(manifest: dict, release: dict, manifest_path: Path, verify: bool = True) -> bool:
     """使用最新 Release 更新 Scoop 清单，并只在内容变化时写入一次。"""
     tag_name = release.get("tag_name")
@@ -224,6 +169,19 @@ def update_manifest(manifest: dict, release: dict, manifest_path: Path, verify: 
 def iter_manifest_paths(bucket_dir: Path) -> list[Path]:
     """枚举 bucket 文件夹中的全部 JSON 清单。"""
     return sorted(bucket_dir.glob("*.json"))
+
+
+def load_manifest(manifest_path: str | Path) -> dict:
+    """读取单个 Scoop 清单，并校验顶层必须是 JSON 对象。"""
+    data = load_json(manifest_path)
+    if not isinstance(data, dict):
+        raise ValueError(f"manifest 顶层必须是 JSON 对象: {manifest_path}")
+    return data
+
+
+def save_manifest(manifest_path: str | Path, manifest: dict) -> Path:
+    """保存单个 Scoop 清单。"""
+    return save_json(manifest, manifest_path)
 
 
 def main() -> int:
