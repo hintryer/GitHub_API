@@ -1,18 +1,18 @@
 {
-    "version": "2.2",
+    "version": "2.3",
     "description": "原生 SwiftUI 红果短剧客户端",
     "homepage": "https://github.com/81199000/GuoDuo",
     "license": "GPL-3.0",
-    "url": "https://github.com/81199000/GuoDuo/releases/download/v2.2/GuoDuo-2.2-unsigned.ipa",
-    "hash": "sha256:96e680a8b08f5c4c914582eb62d6e87fea2d04bd034d58273045ccc23bc6f573",
+    "url": "https://github.com/81199000/GuoDuo/releases/download/v2.3/GuoDuo-2.3-unsigned.ipa",
+    "hash": "sha256:0afc0b11aee2cfa70b71d0a02e642f37724cf7862ebf6a76fedc9f9f343a8625",
     "checkver": "github",
     "autoupdate": {
         "url": "https://github.com/81199000/GuoDuo/releases/download/v$version/GuoDuo-$version-unsigned.ipa"
     },
     "notes": "Scoop only archives the iOS IPA; use iLoader or Sideloadly to install it on iOS.",
-    "body": "# 果多 2.2 · 壁纸广场新界面 · 默认清晰度和倍速\n\n## 壁纸广场\n- 换新界面：首张放大，分类浮在底部，排序和横竖收进「更多」\n- 横屏、竖屏都收，可以按横竖筛选；不连电视也能逛\n- 抖音作品显示原作者和原链接，可以复制；作者开放下载的才能分享\n- 电视壁纸支持连接多台电视，选哪台传哪台\n\n## 播放和设置\n- 设置里新增默认清晰度、默认倍速、铺满全屏\n- 「更多」里的清晰度、倍速、弹幕、定时关闭、投到电视，直接在气泡里选\n\n## 修复\n- 点榜单里的剧不再弹回榜单；筛选页和排行榜点剧直接进详情\n- 删掉的观看记录不再回来\n- 片源放不出来时自动换一路重试\n\n## 使用前要知道\n- 旧版不能再往壁纸广场分享抖音作品，更新到这一版就可以\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。\n",
-    "updated_at": "2026-12-25T12:05:41Z",
-    "size": 16519079,
-    "name": "GuoDuo-2.2-unsigned.ipa",
-    "asset_updated_at": "2026-12-25T12:05:41Z"
+    "body": "# 果多 2.3 · 演职员主页 · 关注作者 · 左侧弹幕\n\n## 详情页\n- 新增演职员表，点演员或 AI 剧角色，看个人主页和全部作品\n- 新增作者主页；作者、演员、角色都能直接关注（需登录）\n- 看过的集变成浅灰色\n\n## 弹幕\n- 横屏看竖屏剧时，弹幕放在画面左侧，不挡画面；也可以改回横飞\n- 「透明度」改叫「不透明度」\n\n## 修复\n- 「继续观看」按观看时间排序，看完退回来停在刚看的那部\n- 手动横屏后，切出去再回来不会转回竖屏\n- 画中画按钮不再失灵\n- 详情里换季后点集，能正常换季播放\n- 推荐里滑回同一部剧时，播放页会正常重建\n- 未登录时，点头像和说明文字也能登录\n- Duo 内屏出现定位箭头时，进度圈仍贴合时间和信号\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。\n",
+    "updated_at": "2026-12-27T08:36:28Z",
+    "size": 16661124,
+    "name": "GuoDuo-2.3-unsigned.ipa",
+    "asset_updated_at": "2026-12-27T08:36:28Z"
 }
