@@ -4,7 +4,7 @@
     "homepage": "https://github.com/LiveContainer/LiveContainer",
     "license": "AGPL-3.0",
     "url": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa",
-    "hash": "sha256:d36b22d70ec59edc7cfc7a7f96be3d831a8ee28afd139499a55d4196184f7c11",
+    "hash": "sha256:0e41afda940cef2298cddf92737761704a30a06cb1b44184bc6aa3080ddb9632",
     "checkver": {
         "github": "LiveContainer/LiveContainer",
         "regex": "LiveContainer\\+SideStore\\.ipa"
@@ -17,9 +17,9 @@
         "It cannot run on Windows; use SideStore, AltStore, or another iOS sideloading tool."
     ],
     "prerelease": true,
-    "body": "> [!NOTE]\r\n> LiveContainer+SideStore ipa has been updated to fix the signing in issue\r\n> The fix is by BariStore (from itzzArshad's repo). We will switch back to SideStore's official fix once they've done it\r\n\r\n**Commit:** [527ea7ec64b4a2ac9de4016cc7d20969a32e81f1](https://github.com/LiveContainer/LiveContainer/commit/527ea7ec64b4a2ac9de4016cc7d20969a32e81f1)\r\n**Message:** allow add-on to set badge for a tab\r\n\r\nThis is a nightly release [created automatically with GitHub Actions workflow](https://github.com/LiveContainer/LiveContainer/actions/runs/52115113882/attempts/1).",
-    "updated_at": "2026-12-29T07:55:44Z",
-    "size": 22123736,
+    "body": "**Commit:** [9e6197ddd64550d3a03fcfaead6dba5ca06fbe3a](https://github.com/LiveContainer/LiveContainer/commit/9e6197ddd64550d3a03fcfaead6dba5ca06fbe3a)\n**Message:** Add back list view, show version number in app settings, fix unable to send insecure requests, bump version\n\nThis is a nightly release [created automatically with GitHub Actions workflow](https://github.com/LiveContainer/LiveContainer/actions/runs/53009779278/attempts/1).",
+    "updated_at": "2026-12-31T17:40:17Z",
+    "size": 22145596,
     "name": "LiveContainer+SideStore.ipa",
-    "asset_updated_at": "2026-12-29T07:48:04Z"
+    "asset_updated_at": "2026-12-31T17:40:17Z"
 }
