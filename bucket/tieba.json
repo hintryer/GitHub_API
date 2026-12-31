@@ -1,18 +1,34 @@
 {
-    "version": "1.5.0",
+    "version": "1.5.1",
     "description": "SwiftUI 第三方百度贴吧客户端",
     "homepage": "https://github.com/infinityf4p/TiebaPure-iOS",
     "license": "GPL-3.0",
-    "url": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.5.0/TiebaPure-v1.5.0-unsigned.ipa",
-    "hash": "sha256:0cf40982be990d218a5104f2adc1aba0379787f6eeb5b6d0e3633d60142143ba",
+    "url": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.5.1/TiebaPure-v1.5.1-unsigned.ipa",
+    "hash": "ca69f34776ec9bc5110f380193f1cce1f1376597913cc57b756188c25737e6d4",
     "checkver": "github",
     "autoupdate": {
         "url": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v$version/TiebaPure-v$version-unsigned.ipa"
     },
-    "notes": [
-        "Scoop only archives the iOS IPA; use iLoader or Sideloadly to install it on iOS."
+    "notes": "Scoop only archives the iOS IPA; use iLoader or Sideloadly to install it on iOS.",
+    "body": [
+        "## 这次更新",
+        "",
+        "- 修复去广告误删正常回复和楼中楼的问题。楼中楼缺少子楼号时仍可翻页，图片可以点开看大图。",
+        "- 首页增加热点、分区和话题。左右滑动切换，点击工具栏或再点一次当前首页即可刷新。",
+        "- 「登录百度账号」支持百度网页提供的多种方式。也可以用另一台设备上的百度 App 扫码确认。",
+        "- 阅读设置可选「看图时自动加载原图」。修复横屏、单侧安全区、大字号下的错位，关图后保留首页阅读位置。",
+        "- 视频使用系统全屏播放器，加载或失败时也能直接退出。下载期间切到后台，回来后不会自行播放。",
+        "- 在帖子主楼或「更多」菜单可找到「开启回帖」。回帖仍默认关闭，发帖和点赞开关默认开启。修复部分吧页加载失败、草稿恢复、离线保存和账号切换问题。",
+        "",
+        "## 安装与校验",
+        "",
+        "适用于 iOS 16.4 及以上系统。下载 **TiebaPure-v1.5.0-unsigned.ipa** 后需自行签名。构建号 60。",
+        "",
+        "SHA-256 为 `0cf40982be990d218a5104f2adc1aba0379787f6eeb5b6d0e3633d60142143ba`。",
+        "",
+        "[版本说明和测试边界](https://github.com/infinityf4p/TiebaPure-iOS/blob/v1.5.0/docs/release-1.5.0.md) · [全部代码变更](https://github.com/infinityf4p/TiebaPure-iOS/compare/v1.4.15...v1.5.0)",
+        ""
     ],
-    "body": "## 这次更新\n\n- 修复去广告误删正常回复和楼中楼的问题。楼中楼缺少子楼号时仍可翻页，图片可以点开看大图。\n- 首页增加热点、分区和话题。左右滑动切换，点击工具栏或再点一次当前首页即可刷新。\n- 「登录百度账号」支持百度网页提供的多种方式。也可以用另一台设备上的百度 App 扫码确认。\n- 阅读设置可选「看图时自动加载原图」。修复横屏、单侧安全区、大字号下的错位，关图后保留首页阅读位置。\n- 视频使用系统全屏播放器，加载或失败时也能直接退出。下载期间切到后台，回来后不会自行播放。\n- 在帖子主楼或「更多」菜单可找到「开启回帖」。回帖仍默认关闭，发帖和点赞开关默认开启。修复部分吧页加载失败、草稿恢复、离线保存和账号切换问题。\n\n## 安装与校验\n\n适用于 iOS 16.4 及以上系统。下载 **TiebaPure-v1.5.0-unsigned.ipa** 后需自行签名。构建号 60。\n\nSHA-256 为 `0cf40982be990d218a5104f2adc1aba0379787f6eeb5b6d0e3633d60142143ba`。\n\n[版本说明和测试边界](https://github.com/infinityf4p/TiebaPure-iOS/blob/v1.5.0/docs/release-1.5.0.md) · [全部代码变更](https://github.com/infinityf4p/TiebaPure-iOS/compare/v1.4.15...v1.5.0)\n",
     "updated_at": "2026-12-28T22:01:14Z",
     "size": 9640960,
     "name": "TiebaPure-v1.5.0-unsigned.ipa",
