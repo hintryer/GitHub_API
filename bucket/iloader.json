@@ -1,10 +1,10 @@
 {
-    "version": "2.4.8",
+    "version": "2.4.9",
     "description": "开源电脑端侧载助手工具",
     "homepage": "https://iloader.app",
     "license": "MIT",
-    "url": "https://github.com/nab138/iloader/releases/download/v2.4.8/iloader-windows-x64.exe",
-    "hash": "sha256:86ecaf74112a3bc210c49b129a01978edc20e93dc00f2e28081bc8cc3346ecb6",
+    "url": "https://github.com/nab138/iloader/releases/download/v2.4.9/iloader-windows-x64.exe",
+    "hash": "sha256:3ab7c601cd4c96c4155a4c06e1edaef40e1b10340a337d1b2e11874ac6b251a4",
     "bin": [
         [
             "iloader-windows-x64.exe",
@@ -21,9 +21,9 @@
     "autoupdate": {
         "url": "https://github.com/nab138/iloader/releases/download/v$version/iloader-windows-x64.exe"
     },
-    "body": "## What's Changed\r\n- Fixed auth error -20970\r\n\r\n**Full Changelog**: https://github.com/nab138/iloader/compare/v2.4.7...v2.4.8",
-    "updated_at": "2026-12-26T21:29:47Z",
-    "size": 6587796,
+    "body": "## What's Changed\r\n\r\n- Patch for -20970\r\n\r\n**Full Changelog**: https://github.com/nab138/iloader/compare/v2.4.8...v2.4.9",
+    "updated_at": "2027-01-01T06:05:12Z",
+    "size": 6586331,
     "name": "iloader-windows-x64.exe",
-    "asset_updated_at": "2026-12-26T21:24:01Z"
+    "asset_updated_at": "2027-01-01T04:04:34Z"
 }
